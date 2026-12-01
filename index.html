@@ -9,15 +9,15 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
     <title>Antonio Murrieta — Builder, Entrepreneur & Author from Mexico City</title>
-    <meta name="description" content="Antonio Murrieta is a builder and entrepreneur from Mexico City shipping iOS apps, AI products (Pulso, Xanda, Vocera), and books. 21 apps shipped, MIT-backed research, Stanford alum.">
+    <meta name="description" content="Antonio Murrieta is a builder and entrepreneur from Mexico City shipping iOS apps, products (Pulso, Uli, Vocera), and books. 23 apps shipped, MIT-backed research, Stanford alum.">
     <meta name="author" content="Antonio Murrieta">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://antoniomurrieta.com/">
-    <meta name="keywords" content="Antonio Murrieta, Carlos Antonio Murrieta, MurrietaLabs, iOS developer Mexico, AI products, Pulso, Xanda, Vocera, builder, entrepreneur">
+    <meta name="keywords" content="Antonio Murrieta, Carlos Antonio Murrieta, MurrietaLabs, iOS developer Mexico, AI products, Pulso, Uli, Uli Educación, Uli Administración, Vocera, builder, entrepreneur">
 
     <!-- Open Graph -->
     <meta property="og:title" content="Antonio Murrieta — Builder, Entrepreneur & Author">
-    <meta property="og:description" content="Builder and entrepreneur from Mexico City. Now building Pulso, Xanda, and Vocera — plus 21 shipped apps and 3 published books, all under one roof.">
+    <meta property="og:description" content="Builder and entrepreneur from Mexico City. Now building Pulso, Uli, and Vocera — plus 23 shipped apps and 3 published books, all under one roof.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://antoniomurrieta.com/">
     <meta property="og:site_name" content="Antonio Murrieta">
@@ -384,6 +384,13 @@
         .painting:hover .pp-cta {
             border-bottom-color: var(--teal-bright);
         }
+
+        /* A painting with two destinations (Uli): the frame and each CTA link on their own */
+        a.painting-frame { display: block; }
+        .painting-duo .pp-cta { text-decoration: none; }
+        .painting-duo .pp-cta + .pp-cta { margin-left: 18px; }
+        .painting-duo:hover .pp-cta { border-bottom-color: rgba(95, 168, 162, 0.3); }
+        .painting-duo .pp-cta:hover { border-bottom-color: var(--teal-bright); }
 
         /* =============== 2b · RECIÉN SALIDOS (contact sheet) =============== */
         .releases {
@@ -834,17 +841,18 @@
                     </div>
                 </a>
 
-                <a href="https://xanda.com.mx" target="_blank" rel="noopener" class="painting reveal">
-                    <div class="painting-frame">
-                        <div class="painting-img" style="background-image: url('assets/Work_Covers/Xanda.jpg')"></div>
-                    </div>
+                <div class="painting painting-duo reveal">
+                    <a href="https://ulieducacion.com" target="_blank" rel="noopener" class="painting-frame" aria-label="Uli Educación">
+                        <div class="painting-img" style="background-image: url('assets/Work_Covers/Uli.jpg')"></div>
+                    </a>
                     <div class="painting-plaque">
-                        <p class="pp-id">No. 02 <span class="accent">&mdash;</span> Xanda</p>
-                        <p class="pp-medium">AI academy &middot; espa&ntilde;ol</p>
-                        <p class="pp-note">The AI you'll actually use. Applied courses in Spanish, taught from real work &mdash; you leave every lesson with something you can use that same day.</p>
-                        <span class="pp-cta">Visit xanda.com.mx &#8599;</span>
+                        <p class="pp-id">No. 02 <span class="accent">&mdash;</span> Uli</p>
+                        <p class="pp-medium">Ecosistema educativo &middot; primaria</p>
+                        <p class="pp-note">Two apps, one account for the whole school. Uli Educaci&oacute;n turns the SEP curriculum into a seven-minute daily mission kids play on their own; Uli Administraci&oacute;n runs the rest of the day &mdash; attendance, pickups, notices, tuition.</p>
+                        <a href="https://ulieducacion.com" target="_blank" rel="noopener" class="pp-cta">ulieducacion.com &#8599;</a>
+                        <a href="https://uliadmin.com" target="_blank" rel="noopener" class="pp-cta">uliadmin.com &#8599;</a>
                     </div>
-                </a>
+                </div>
 
                 <a href="https://vocera.mx" target="_blank" rel="noopener" class="painting reveal">
                     <div class="painting-frame">
@@ -878,6 +886,14 @@
         <div class="releases-inner">
             <p class="releases-head reveal"><span>Reci&eacute;n salidos</span> &mdash; something new almost every week</p>
             <div class="releases-strip reveal-stagger">
+                <a href="work.html#grilla" class="release reveal">
+                    <div class="release-img" style="background-image: url('assets/Work_Covers/Grilla.webp')"></div>
+                    <p class="release-name">Grilla</p>
+                </a>
+                <a href="work.html#facedash-run" class="release reveal">
+                    <div class="release-img" style="background-image: url('assets/Work_Covers/Facedash_Run.webp')"></div>
+                    <p class="release-name">Facedash Run</p>
+                </a>
                 <a href="work.html#morph" class="release reveal">
                     <div class="release-img" style="background-image: url('assets/Work_Covers/Morph.webp')"></div>
                     <p class="release-name">Morph</p>
@@ -901,14 +917,6 @@
                 <a href="work.html" class="release reveal">
                     <div class="release-img" style="background-image: url('assets/Work_Covers/Marea_Baja.webp')"></div>
                     <p class="release-name">Marea Baja</p>
-                </a>
-                <a href="work.html#abundia" class="release reveal">
-                    <div class="release-img" style="background-image: url('assets/Work_Covers/Abundia.webp')"></div>
-                    <p class="release-name">AbundIA</p>
-                </a>
-                <a href="work.html" class="release reveal">
-                    <div class="release-img" style="background-image: url('assets/Work_Covers/Bounce_Blitz.webp')"></div>
-                    <p class="release-name">Bounce Blitz</p>
                 </a>
             </div>
             <p class="releases-more reveal"><a href="work.html">See everything I've shipped &rarr;</a></p>

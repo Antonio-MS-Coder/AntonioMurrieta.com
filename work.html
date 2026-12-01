@@ -279,6 +279,25 @@
         /* anchor offset for links from home */
         .piece { scroll-margin-top: 120px; }
 
+        /* A piece with two destinations (Uli): image + caption links instead of one wrapping link */
+        .piece-link { display: block; }
+        .piece-links {
+            margin-top: 9px;
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: 1px;
+            line-height: 2;
+        }
+        .piece-links a {
+            color: var(--teal-bright);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(95, 168, 162, 0.35);
+            margin-right: 12px;
+            white-space: nowrap;
+            transition: border-color 0.2s var(--ease-snap);
+        }
+        .piece-links a:hover { border-bottom-color: var(--teal-bright); }
+
         /* Sign-off */
         .wall-signoff {
             text-align: center;
@@ -391,12 +410,33 @@
             </div>
         </a>
 
+        <div class="piece" data-cat="companies" id="uli">
+            <a href="https://ulieducacion.com" target="_blank" rel="noopener" class="piece-link" aria-label="Uli Educación">
+                <div class="piece-img wide" style="background-image: url('assets/Work_Covers/Uli.jpg')"></div>
+            </a>
+            <div class="piece-cap">
+                <p class="piece-name">Uli</p>
+                <p class="piece-medium">Ecosistema educativo &middot; Schools</p>
+                <p class="piece-note">Seven minutes a day of primary school for the kids &mdash; and the whole school day, in order, for the adults.</p>
+                <p class="piece-links"><a href="https://ulieducacion.com" target="_blank" rel="noopener">Uli Educaci&oacute;n &#8599;</a> <a href="https://uliadmin.com" target="_blank" rel="noopener">Uli Administraci&oacute;n &#8599;</a></p>
+            </div>
+        </div>
+
         <a href="/portals/" rel="noopener" class="piece" data-cat="apps" id="portals">
             <div class="piece-img icon" style="background-image: url('assets/Work_Covers/Portals.png')"></div>
             <div class="piece-cap">
                 <p class="piece-name">Portals</p>
                 <p class="piece-medium">Mission control for Claude Code &middot; macOS</p>
                 <p class="piece-note">One window for every parallel coding session &mdash; each project a portal, each a living creature you approve, prompt, and watch.</p>
+            </div>
+        </a>
+
+        <a href="https://apps.apple.com/mx/app/grilla/id6797685745" target="_blank" rel="noopener" class="piece" data-cat="games" id="grilla">
+            <div class="piece-img icon" style="background-image: url('assets/Work_Covers/Grilla.webp')"></div>
+            <div class="piece-cap">
+                <p class="piece-name">Grilla</p>
+                <p class="piece-medium">Civics Sim &middot; iOS</p>
+                <p class="piece-note">Start as a councilman in a rancher&iacute;a and study your way up to the Presidency. Mexican politics, as a city you build.</p>
             </div>
         </a>
 
@@ -415,6 +455,15 @@
                 <p class="piece-name">Luma</p>
                 <p class="piece-medium">Light Puzzle &middot; iOS</p>
                 <p class="piece-note">Bend light through mirrors and prisms. Solving it is only the first score.</p>
+            </div>
+        </a>
+
+        <a href="https://apps.apple.com/us/app/facedash-run/id6761456353" target="_blank" rel="noopener" class="piece" data-cat="games" id="facedash-run">
+            <div class="piece-img icon" style="background-image: url('assets/Work_Covers/Facedash_Run.webp')"></div>
+            <div class="piece-cap">
+                <p class="piece-name">Facedash Run</p>
+                <p class="piece-medium">Face-Controlled Runner &middot; iOS</p>
+                <p class="piece-note">An endless runner with no buttons. Tilt, wink, smile &mdash; survive.</p>
             </div>
         </a>
 
@@ -589,12 +638,12 @@
             </div>
         </a>
 
-        <a href="https://apps.apple.com/us/app/am%C3%A9n/id6747411056" target="_blank" rel="noopener" class="piece" data-cat="apps">
-            <div class="piece-img icon" style="background-image: url('assets/Work_Covers/Amen.webp')"></div>
+        <a href="https://apps.apple.com/mx/app/senda-rosario-y-oraciones/id6747411056" target="_blank" rel="noopener" class="piece" data-cat="apps" id="senda">
+            <div class="piece-img icon" style="background-image: url('assets/Work_Covers/Senda.webp')"></div>
             <div class="piece-cap">
-                <p class="piece-name">Am&eacute;n</p>
+                <p class="piece-name">Senda</p>
                 <p class="piece-medium">Faith &middot; iOS</p>
-                <p class="piece-note">Prayer, scripture, and quiet &mdash; every day.</p>
+                <p class="piece-note">The daily Rosary in audio, with a calm voice &mdash; in Spanish or English.</p>
             </div>
         </a>
 
