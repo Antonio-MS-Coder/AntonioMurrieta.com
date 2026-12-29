@@ -159,12 +159,23 @@
       box-shadow: 0 0 34px rgba(95, 168, 162, 0.25);
     }
 
-    .perm-hint {
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      color: var(--stone);
+    #doorNote {
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.45;
+      color: var(--ink-light);
+      max-width: 400px;
       margin-top: 22px;
+      text-wrap: balance;
+    }
+    #doorNote:empty { display: none; }
+
+    #noCamera {
+      font-size: 14px;
+      color: var(--teal-bright);
+      text-underline-offset: 4px;
+      margin-top: 22px;
+      padding: 6px 10px;
     }
 
     /* ---- In the room ---- */
@@ -218,8 +229,9 @@
       <p>Open it and the room starts to hum. Turn the wrist to set the pulse.</p>
     </div>
   </div>
-  <button id="startBtn">Warming up the camera&hellip;</button>
-  <p class="perm-hint">IF NOTHING HAPPENS, ALLOW THE CAMERA AND RELOAD</p>
+  <button id="startBtn" class="ready">Turn on the camera</button>
+  <p id="doorNote" role="status"></p>
+  <a id="noCamera" href="lab.html#instrument">Play without the camera</a>
 </div>
 
 <div id="hud"></div>
@@ -242,7 +254,7 @@ const GOLD = [214, 178, 124];
 const TEAL = [95, 168, 162];
 
 let video, handPose, hands = [];
-let modelsReady = false, isRunning = false;
+let isRunning = false;
 
 let ripples = [];   // expanding rings where a note was plucked
 let floaters = [];  // note names drifting upward
@@ -254,32 +266,105 @@ let pluck, kick, droneGain, droneA, droneB, loop;
 let pinchState = { melody: false };
 
 // ---------------------------------------------------------------
-function preload() {
+// The page opens at once. The hand tracker loads behind the card, and the
+// camera is asked for only when you press the button.
+const startBtn = document.getElementById('startBtn');
+const doorNote = document.getElementById('doorNote');
+let tracker = null;
+
+function loadTracker() {
+  if (!window.ml5 || !window.Tone) return Promise.reject(new Error('library missing'));
   handPose = ml5.handPose({ flipped: true, maxHands: 2 });
+  return Promise.resolve(handPose.ready);
 }
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
-  video = createCapture(VIDEO, { flipped: true });
-  video.size(640, 480);
-  video.hide();
-  handPose.detectStart(video, gotHands);
+  tracker = loadTracker();
+  tracker.catch(function() {});
+  startBtn.addEventListener('click', enter);
 }
 
-function gotHands(results) {
-  hands = results;
-  if (!modelsReady) {
-    modelsReady = true;
-    const btn = document.getElementById('startBtn');
-    btn.innerText = 'Play';
-    btn.classList.add('ready');
-    btn.addEventListener('click', beginPlaying);
+function gotHands(results) { hands = results; }
+
+async function openCamera() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    throw new DOMException('No camera access here', 'NotSupportedError');
+  }
+  const stream = await navigator.mediaDevices.getUserMedia({
+    video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }
+  });
+  const el = document.createElement('video');
+  el.muted = true;
+  el.playsInline = true;
+  el.setAttribute('playsinline', '');
+  // its real proportions, also when the phone turns
+  const measure = function() { el.width = el.videoWidth; el.height = el.videoHeight; };
+  el.addEventListener('loadedmetadata', measure);
+  el.addEventListener('resize', measure);
+  el.srcObject = stream;
+  await el.play();
+  measure();
+  return el;
+}
+
+function closeCamera() {
+  if (video) video.srcObject.getTracks().forEach(function(track) { track.stop(); });
+  video = null;
+}
+
+function within(ms, promise) {
+  return Promise.race([promise, new Promise(function(resolve, reject) {
+    setTimeout(function() { reject(new Error('too slow')); }, ms);
+  })]);
+}
+
+function whatHappened(err) {
+  switch (err && err.name) {
+    case 'NotAllowedError':
+    case 'SecurityError':
+      return 'The camera is blocked. Allow it for this site in your browser settings, then try again.';
+    case 'NotFoundError':
+    case 'OverconstrainedError':
+      return 'I can\u2019t find a camera on this device.';
+    case 'NotReadableError':
+    case 'AbortError':
+      return 'Another app is using the camera. Close it, then try again.';
+    case 'NotSupportedError':
+      return 'This browser can\u2019t open the camera. Try Safari or Chrome.';
+    default:
+      return 'The instrument didn\u2019t finish loading. Check your connection, then try again.';
   }
 }
 
-async function beginPlaying() {
-  await Tone.start();
+async function enter() {
+  if (startBtn.disabled) return;
+  startBtn.disabled = true;
+  startBtn.classList.remove('ready');
+  doorNote.textContent = '';
+  try {
+    if (window.Tone) Tone.start();   // sound has to be woken inside the tap
+    startBtn.textContent = 'Waiting for the camera\u2026';
+    video = await openCamera();
+    startBtn.textContent = 'Tuning the instrument\u2026';
+    await within(60000, tracker);
+    handPose.detectStart(video, gotHands);
+    beginPlaying();
+  } catch (err) {
+    closeCamera();
+    doorNote.textContent = whatHappened(err);
+    startBtn.textContent = 'Try again';
+    startBtn.classList.add('ready');
+    startBtn.disabled = false;
+    // a library that never arrived needs a fresh page
+    if (!err || !err.name || err.name === 'Error' || err.name === 'TypeError') {
+      startBtn.removeEventListener('click', enter);
+      startBtn.addEventListener('click', function() { location.reload(); });
+    }
+  }
+}
 
+function beginPlaying() {
   const reverb = new Tone.Reverb({ decay: 5, wet: 0.45 }).toDestination();
   const delay = new Tone.PingPongDelay({ delayTime: '8n', feedback: 0.35, wet: 0.25 }).connect(reverb);
 
@@ -328,10 +413,12 @@ function draw() {
   const fit = videoFit();
 
   // a dim mirror, so you can find your own hands
-  push();
-  tint(255, 30);
-  image(video, fit.ox, fit.oy, video.width * fit.s, video.height * fit.s);
-  pop();
+  drawingContext.save();
+  drawingContext.globalAlpha = 0.12;
+  drawingContext.translate(width - fit.ox, fit.oy);
+  drawingContext.scale(-1, 1);
+  drawingContext.drawImage(video, 0, 0, video.width * fit.s, video.height * fit.s);
+  drawingContext.restore();
   noStroke();
   fill(22, 17, 11, 120);
   rect(0, 0, width, height);

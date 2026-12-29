@@ -9,7 +9,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
     <title>The Lab — Antonio Murrieta</title>
-    <meta name="description" content="Live experiments by Antonio Murrieta you can touch: an invisible instrument, a potter's wheel, fireflies, gravity, a pendulum that draws and a guestbook to sketch in.">
+    <meta name="description" content="Live experiments by Antonio Murrieta you can touch: papel picado to cut, a street organ to crank, an invisible instrument, a potter's wheel, fireflies and a guestbook to sketch in.">
     <link rel="canonical" href="https://antoniomurrieta.com/lab.html">
     <meta property="og:title" content="The Lab — Antonio Murrieta">
     <meta property="og:description" content="Live experiments you can touch. The one room where you're allowed to.">
@@ -384,6 +384,10 @@
             background: rgba(95, 168, 162, 0.12);
         }
 
+        .experiment-btn.main { background: #025355; border-color: transparent; }
+        .experiment-btn.main:hover { background: #0A6B6D; }
+        .experiment-btn:disabled { opacity: 0.4; cursor: default; border-color: rgba(232, 228, 221, 0.24); background: transparent; }
+
         /* The stage: an open piece takes the whole screen */
         .experiment-modal {
             position: fixed;
@@ -491,6 +495,17 @@
         }
 
         .generation-counter { text-align: center; padding-bottom: 12px; }
+        .generation-counter a {
+            display: inline-block;
+            margin-left: 14px;
+            padding: 4px 0;
+            font-family: var(--sans);
+            font-size: 13.5px;
+            color: var(--teal-bright);
+            text-underline-offset: 4px;
+        }
+
+        #organilloCanvas { cursor: pointer; }
 
         .stage-hint {
             position: absolute;
@@ -598,15 +613,39 @@
 
         <!-- Gallery Walls -->
         <div class="walls">
-            <div class="experiment wall-full reveal" data-experiment="instrument" role="button" tabindex="0">
-                <div class="experiment-preview"><canvas id="previewInstrument" width="1120" height="300"></canvas></div>
-                <h3 class="experiment-title">Invisible Instrument</h3>
+            <div class="experiment wall-full reveal" data-experiment="papel" role="button" tabindex="0">
+                <div class="experiment-preview"><canvas id="previewPapel" width="280" height="160"></canvas></div>
+                <h3 class="experiment-title">Papel Picado</h3>
                 <div class="plaque">
-                    <p class="plaque-id">No. 01 <span class="accent">&mdash;</span> 2025</p>
-                    <p class="plaque-medium">Theremin &middot; Web Audio</p>
-                    <p class="plaque-note">Move to play. No instrument, no training, no excuses.</p>
+                    <p class="plaque-id">No. 11 <span class="accent">&mdash;</span> 2026</p>
+                    <p class="plaque-medium">Folded tissue &middot; Scissors</p>
+                    <p class="plaque-note">You don't know what you made until you open it.</p>
                 </div>
-                <span class="experiment-cta">Play</span>
+                <span class="experiment-cta">Cut</span>
+            </div>
+
+            <div class="wall-pair">
+                <div class="experiment reveal" data-experiment="instrument" role="button" tabindex="0">
+                    <div class="experiment-preview"><canvas id="previewInstrument" width="280" height="160"></canvas></div>
+                    <h3 class="experiment-title">Invisible Instrument</h3>
+                    <div class="plaque">
+                        <p class="plaque-id">No. 01 <span class="accent">&mdash;</span> 2025</p>
+                        <p class="plaque-medium">Theremin &middot; Web Audio</p>
+                        <p class="plaque-note">Move to play. No instrument, no training, no excuses.</p>
+                    </div>
+                    <span class="experiment-cta">Play</span>
+                </div>
+
+                <div class="experiment reveal" data-experiment="organillo" role="button" tabindex="0">
+                    <div class="experiment-preview"><canvas id="previewOrganillo" width="280" height="160"></canvas></div>
+                    <h3 class="experiment-title">El Organillo</h3>
+                    <div class="plaque">
+                        <p class="plaque-id">No. 12 <span class="accent">&mdash;</span> 2026</p>
+                        <p class="plaque-medium">Street organ &middot; Punched paper</p>
+                        <p class="plaque-note">Out of tune on purpose. Ask anyone in the Centro.</p>
+                    </div>
+                    <span class="experiment-cta">Play</span>
+                </div>
             </div>
 
             <div class="wall-pair">
@@ -887,7 +926,7 @@
             </div>
             <div class="experiment-container">
                 <canvas class="experiment-canvas" id="automataCanvas" style="cursor:pointer;"></canvas>
-                <div class="generation-counter">Generation: <span id="golGeneration">0</span></div>
+                <div class="generation-counter">Generation: <span id="golGeneration">0</span> <a href="https://apps.apple.com/mx/app/patternlab/id6745852951" target="_blank" rel="noopener">Get PatternLab on the App Store</a></div>
                 <div class="experiment-controls">
                     <div class="param-control">
                         <label>Speed (gen/s)</label>
@@ -1152,6 +1191,77 @@
                         <select id="lampWarmth">
                             <option value="gold">Candle</option>
                             <option value="teal">Moon</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Papel Picado Modal -->
+    <div class="experiment-modal" id="papelModal" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Papel Picado</h2>
+                <button class="modal-share" onclick="sharePiece(this)">Share</button>
+                <div class="modal-nav">
+                    <button class="modal-nav-btn modal-prev" aria-label="Previous experiment" onclick="navigateModal(-1)">&larr;</button>
+                    <button class="modal-nav-btn modal-next" aria-label="Next experiment" onclick="navigateModal(1)">&rarr;</button>
+                </div>
+                <button class="modal-close" onclick="leaveStage()" aria-label="Close">&times;</button>
+            </div>
+            <div class="experiment-container">
+                <canvas class="experiment-canvas" id="papelCanvas"></canvas>
+                <div class="experiment-controls">
+                    <button class="experiment-btn main" id="papelOpen" onclick="if(papelSystem) papelSystem.toggle()">Open it</button>
+                    <button class="experiment-btn" id="papelUndo" onclick="if(papelSystem) papelSystem.undo()">Undo</button>
+                    <button class="experiment-btn" onclick="if(papelSystem) papelSystem.fresh()">New sheet</button>
+                    <button class="experiment-btn" onclick="if(papelSystem) papelSystem.save()">Save picture</button>
+                    <div class="param-control">
+                        <label for="papelFolds">Folded</label>
+                        <select id="papelFolds">
+                            <option value="0">In two</option>
+                            <option value="1">In four</option>
+                            <option value="2">In eight</option>
+                        </select>
+                    </div>
+                    <div class="param-control">
+                        <label for="papelColor">Paper</label>
+                        <select id="papelColor">
+                            <option value="0">Teal</option>
+                            <option value="1">Cempas&uacute;chil</option>
+                            <option value="2">Rosa mexicano</option>
+                            <option value="3">White</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- El Organillo Modal -->
+    <div class="experiment-modal" id="organilloModal" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">El Organillo</h2>
+                <button class="modal-share" onclick="sharePiece(this)">Share</button>
+                <div class="modal-nav">
+                    <button class="modal-nav-btn modal-prev" aria-label="Previous experiment" onclick="navigateModal(-1)">&larr;</button>
+                    <button class="modal-nav-btn modal-next" aria-label="Next experiment" onclick="navigateModal(1)">&rarr;</button>
+                </div>
+                <button class="modal-close" onclick="leaveStage()" aria-label="Close">&times;</button>
+            </div>
+            <div class="experiment-container">
+                <canvas class="experiment-canvas" id="organilloCanvas"></canvas>
+                <div class="experiment-controls">
+                    <button class="experiment-btn main" id="orgSelf" onclick="if(organilloSystem) organilloSystem.self()">Turn it for me</button>
+                    <button class="experiment-btn" onclick="if(organilloSystem) organilloSystem.clean()">Start over</button>
+                    <div class="param-control">
+                        <label for="orgTune">Tune</label>
+                        <select id="orgTune">
+                            <option value="cucaracha">La Cucaracha</option>
+                            <option value="mananitas">Las Ma&ntilde;anitas</option>
+                            <option value="own">Your own</option>
                         </select>
                     </div>
                 </div>
@@ -1810,6 +1920,12 @@
                 case 'tornoModal':
                     initTorno();
                     break;
+                case 'papelModal':
+                    initPapel();
+                    break;
+                case 'organilloModal':
+                    initOrganillo();
+                    break;
                 case 'automataModal':
                     initAutomata();
                     break;
@@ -1846,6 +1962,12 @@
                 case 'tornoModal':
                     stopTorno();
                     break;
+                case 'papelModal':
+                    stopPapel();
+                    break;
+                case 'organilloModal':
+                    stopOrganillo();
+                    break;
                 case 'automataModal':
                     stopAutomata();
                     break;
@@ -1859,8 +1981,10 @@
         }
 
         // The pieces, in the order they hang
-        var experimentOrder = ['instrument', 'typography', 'gravity', 'automata', 'waves', 'fireflies', 'pendulum', 'lamp', 'torno'];
+        var experimentOrder = ['papel', 'instrument', 'organillo', 'typography', 'gravity', 'automata', 'waves', 'fireflies', 'pendulum', 'lamp', 'torno'];
         var stageHints = {
+            papel: 'Cut a shape out of the folded paper',
+            organillo: 'Turn the crank',
             instrument: 'Press and move to play',
             typography: 'Tap the word to scatter it',
             gravity: 'Drag and let go to launch a planet',
@@ -1879,14 +2003,17 @@
         }
 
         function pieceFromUrl() {
-            var name = location.hash.slice(1);
-            return experimentOrder.indexOf(name) > -1 ? name : null;
+            // #torno opens a piece; #papel/... also carries what somebody made in it
+            var parts = location.hash.slice(1).split('/');
+            if (experimentOrder.indexOf(parts[0]) === -1) return null;
+            incoming = parts[1] || null;
+            return parts[0];
         }
 
         // Show one piece, or none. The address always matches what is open.
         function showPiece(name) {
             var current = activePiece();
-            if (current === name) return;
+            if (current === name && !incoming) return;
             if (current) closeModal(current + 'Modal');
             if (!name) {
                 if (lastCard) lastCard.focus({ preventScroll: true });
@@ -1921,10 +2048,13 @@
 
         function sharePiece(btn) {
             var title = document.querySelector('.experiment-modal.active .modal-title').textContent;
+            var name = activePiece(), made = pieceLink[name] ? pieceLink[name]() : '';
+            var url = location.origin + location.pathname + '#' + name + (made ? '/' + made : '');
+            var text = made ? 'I made this in Antonio\u2019s Lab' : title + ', from Antonio\u2019s Lab';
             if (navigator.share) {
-                navigator.share({ title: title, text: title + ', from Antonio\u2019s Lab', url: location.href }).catch(function() {});
+                navigator.share({ title: title, text: text, url: url }).catch(function() {});
             } else if (navigator.clipboard) {
-                navigator.clipboard.writeText(location.href).then(function() {
+                navigator.clipboard.writeText(url).then(function() {
                     btn.textContent = 'Link copied';
                     setTimeout(function() { btn.textContent = 'Share'; }, 2000);
                 });
@@ -2251,6 +2381,1246 @@
             });
         }, { threshold: 0.12 });
         reveals.forEach(function(el) { revealObserver.observe(el); });
+
+        // ===========================================================
+        // SHARED BY THE PIECES YOU CAN SEND: links, pictures, hints
+        // ===========================================================
+        var LINK_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+        var incoming = null;   // what a shared link brought, until its piece opens
+        var pieceLink = {};    // pieces that can put themselves in a link
+
+        function say(name, text) {
+            var hint = document.querySelector('#' + name + 'Modal .stage-hint');
+            hint.textContent = text;
+            hint.classList.remove('gone');
+        }
+
+        // Phones get the share sheet (it can save to Photos); computers get a file
+        function savePicture(picture, filename) {
+            picture.toBlob(function(blob) {
+                function download() {
+                    var link = document.createElement('a');
+                    link.download = filename;
+                    link.href = URL.createObjectURL(blob);
+                    link.click();
+                    setTimeout(function() { URL.revokeObjectURL(link.href); }, 10000);
+                }
+                var file = window.File ? new File([blob], filename, { type: 'image/png' }) : null;
+                var phone = window.matchMedia('(pointer: coarse)').matches;
+                if (phone && file && navigator.canShare && navigator.canShare({ files: [file] })) {
+                    navigator.share({ files: [file] }).catch(function(err) {
+                        if (err.name !== 'AbortError') download();
+                    });
+                } else {
+                    download();
+                }
+            });
+        }
+
+        // ===========================================================
+        // PAPEL PICADO — fold, cut, open
+        // Units: the open sheet is 1 wide and 1.3 tall.
+        // ===========================================================
+        var papelSystem = null;
+        var papelState = { folds: 1, color: 0, cuts: [], open: false, last: null };
+        var PAPEL = {
+            h: 1.3,
+            hem: 0.045,
+            folds: [[2, 1], [2, 2], [2, 4]],
+            colors: ['#3A9C95', '#DC8A2C', '#C03A6E', '#EFE9DD']
+        };
+
+        function papelCanvas(w, h) {
+            var c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(w));
+            c.height = Math.max(1, Math.round(h));
+            return c;
+        }
+
+        function papelTrace(ctx, cut, k) {
+            ctx.beginPath();
+            for (var i = 0; i < cut.length; i++) ctx.lineTo(cut[i][0] * k, cut[i][1] * k);
+            ctx.closePath();
+        }
+
+        // The folded paper, cuts already out
+        function papelPanel(state, k) {
+            var f = PAPEL.folds[state.folds];
+            var c = papelCanvas(k / f[0], k * PAPEL.h / f[1]);
+            var x = c.getContext('2d');
+            x.fillStyle = '#fff';
+            x.fillRect(0, 0, c.width, c.height);
+            x.globalCompositeOperation = 'destination-out';
+            x.lineWidth = 0.004 * k;
+            x.lineJoin = 'round';
+            state.cuts.forEach(function(cut) {
+                papelTrace(x, cut, k);
+                x.fill();
+                x.stroke();
+            });
+            return c;
+        }
+
+        // Paper that no longer touches the string falls, like it would in your hands
+        function papelDropLoose(c) {
+            var W = c.width, H = c.height, x = c.getContext('2d');
+            var img = x.getImageData(0, 0, W, H), d = img.data;
+            var seen = new Uint8Array(W * H), stack = new Int32Array(W * H), top = 0;
+            function visit(i) {
+                if (!seen[i] && d[i * 4 + 3] > 40) { seen[i] = 1; stack[top++] = i; }
+            }
+            for (var i = 0; i < W; i++) visit(W + i);
+            while (top) {
+                var p = stack[--top], px = p % W;
+                if (px > 0) visit(p - 1);
+                if (px < W - 1) visit(p + 1);
+                if (p >= W) visit(p - W);
+                if (p < W * (H - 1)) visit(p + W);
+            }
+            var dropped = false;
+            for (var j = 0; j < W * H; j++) {
+                if (seen[j] || !d[j * 4 + 3]) continue;
+                var jx = j % W;
+                var edge = (jx > 0 && seen[j - 1]) || (jx < W - 1 && seen[j + 1]) || seen[j - W] || seen[j + W];
+                if (!edge) { d[j * 4 + 3] = 0; dropped = true; }
+            }
+            if (dropped) x.putImageData(img, 0, 0);
+            return dropped;
+        }
+
+        // The whole sheet, opened: one panel mirrored across every fold
+        function papelSheet(state, width) {
+            var f = PAPEL.folds[state.folds];
+            var panel = papelPanel(state, width), pw = panel.width, ph = panel.height;
+            var c = papelCanvas(pw * f[0], ph * f[1]), x = c.getContext('2d');
+            for (var i = 0; i < f[0]; i++) {
+                for (var j = 0; j < f[1]; j++) {
+                    x.setTransform(i % 2 ? -1 : 1, 0, 0, j % 2 ? -1 : 1, (i + i % 2) * pw, (j + j % 2) * ph);
+                    x.drawImage(panel, 0, 0);
+                }
+            }
+            x.setTransform(1, 0, 0, 1, 0, 0);
+            // the fringe
+            x.globalCompositeOperation = 'destination-out';
+            var teeth = 22, tw = c.width / teeth, deep = c.width * 0.042;
+            x.beginPath();
+            for (var n = 0; n <= teeth; n++) {
+                x.moveTo((n - 0.5) * tw, c.height + 1);
+                x.lineTo(n * tw, c.height - deep);
+                x.lineTo((n + 0.5) * tw, c.height + 1);
+            }
+            x.fill();
+            // the hem that holds the string
+            x.globalCompositeOperation = 'source-over';
+            x.fillStyle = '#fff';
+            x.fillRect(0, 0, c.width, Math.round(c.width * PAPEL.hem));
+            if (state.cuts.length) {
+                // look at a small copy first; most sheets have nothing loose
+                var small = papelCanvas(c.width / 2, c.height / 2);
+                small.getContext('2d', { willReadFrequently: true }).drawImage(c, 0, 0, small.width, small.height);
+                if (papelDropLoose(small)) papelDropLoose(c);
+            }
+            return c;
+        }
+
+        // Colour a white cut-out; tissue shows its creases and is a little uneven
+        function papelTint(mask, color, dark, folds) {
+            var c = papelCanvas(mask.width, mask.height), x = c.getContext('2d');
+            x.drawImage(mask, 0, 0);
+            x.globalCompositeOperation = 'source-in';
+            x.fillStyle = color;
+            x.fillRect(0, 0, c.width, c.height);
+            x.globalCompositeOperation = 'source-atop';
+            if (dark) {
+                x.fillStyle = 'rgba(14, 11, 7, ' + dark + ')';
+                x.fillRect(0, 0, c.width, c.height);
+            }
+            // crumples: long soft facets at odd angles
+            for (var s = 0; s < 9; s++) {
+                var ang = s * 2.4, mx = c.width * ((s * 0.618) % 1), my = c.height * ((s * 0.381966) % 1);
+                var dx = Math.cos(ang) * c.width * 0.42, dy = Math.sin(ang) * c.width * 0.42;
+                var facet = x.createLinearGradient(mx - dx, my - dy, mx + dx, my + dy);
+                facet.addColorStop(0, 'rgba(14, 11, 7, 0)');
+                facet.addColorStop(0.499, 'rgba(14, 11, 7, 0.055)');
+                facet.addColorStop(0.501, 'rgba(255, 246, 227, 0.05)');
+                facet.addColorStop(1, 'rgba(255, 246, 227, 0)');
+                x.fillStyle = facet;
+                x.fillRect(0, 0, c.width, c.height);
+            }
+            if (folds) {
+                var line = Math.max(1, c.width / 420);
+                for (var i = 1; i < folds[0]; i++) {
+                    x.fillStyle = 'rgba(14, 11, 7, 0.16)';
+                    x.fillRect(c.width * i / folds[0], 0, line, c.height);
+                    x.fillStyle = 'rgba(255, 246, 227, 0.2)';
+                    x.fillRect(c.width * i / folds[0] - line, 0, line, c.height);
+                }
+                for (var j = 1; j < folds[1]; j++) {
+                    x.fillStyle = 'rgba(14, 11, 7, 0.16)';
+                    x.fillRect(0, c.height * j / folds[1], c.width, line);
+                    x.fillStyle = 'rgba(255, 246, 227, 0.2)';
+                    x.fillRect(0, c.height * j / folds[1] - line, c.width, line);
+                }
+            }
+            return c;
+        }
+
+        // Its shadow, blurred by shrinking; the paper fills 5/7 of the picture
+        function papelShadow(mask) {
+            var half = papelCanvas(mask.width / 5, mask.height / 5), soft = papelCanvas(42, 42 * PAPEL.h);
+            half.getContext('2d').drawImage(mask, 0, 0, half.width, half.height);
+            soft.getContext('2d').drawImage(half, 6, 6 * PAPEL.h, 30, 30 * PAPEL.h);
+            return papelTint(soft, '#080603', 0);
+        }
+
+        // A sheet hanging in moving air, drawn as thin rows
+        function papelFlag(ctx, sheet, cx, top, w, t, phase, air, row) {
+            var h = w * PAPEL.h, n = Math.ceil(h / row), sh = sheet.height / n;
+            var lap = ctx.globalAlpha === 1 ? 0.6 : 0;
+            for (var i = 0; i < n; i++) {
+                var u = i / n;
+                var push = Math.pow(u, 1.4) * w * 0.05 * air;
+                var off = push * (Math.sin(t * 1.25 + phase + u * 2.4) + 0.4 * Math.sin(t * 2.3 + phase * 2 + u * 5));
+                var narrow = 1 - 0.018 * air * u * (1 + Math.sin(t * 1.25 + phase + 1.4 + u * 2.4));
+                ctx.drawImage(sheet, 0, i * sh, sheet.width, sh, cx - w * narrow / 2 + off, top + i * h / n, w * narrow, h / n + lap);
+            }
+        }
+
+        // The design on the wall: a rosette over a lattice, cut in four like the real thing
+        function papelSample() {
+            var cuts = [], C = [0.5, 0.65];
+            function shape(x, y, angle, points) {
+                cuts.push(points.map(function(p) {
+                    return [x + p[0] * Math.cos(angle) - p[1] * Math.sin(angle), y + p[0] * Math.sin(angle) + p[1] * Math.cos(angle)];
+                }));
+            }
+            function petal(from, to, half) {
+                var pts = [];
+                for (var i = 0; i <= 8; i++) pts.push([from + (to - from) * i / 8, half * Math.pow(Math.sin(Math.PI * i / 8), 0.8) * (0.55 + 0.9 * i / 8)]);
+                return pts.concat(pts.slice(1, -1).reverse().map(function(p) { return [p[0], -p[1]]; }));
+            }
+            function dot(r, sides) {
+                var pts = [];
+                for (var i = 0; i < sides; i++) pts.push([r * Math.cos(i * 2 * Math.PI / sides), r * Math.sin(i * 2 * Math.PI / sides)]);
+                return pts;
+            }
+            var turn = Math.PI;
+            shape(C[0], C[1], 0, dot(0.03, 16));
+            for (var i = 0; i <= 3; i++) shape(C[0], C[1], turn + i * Math.PI / 6, petal(0.052, 0.185, 0.026));
+            for (i = 0; i < 3; i++) {
+                var a = turn + (i + 0.5) * Math.PI / 6;
+                shape(C[0] + 0.2 * Math.cos(a), C[1] + 0.2 * Math.sin(a), a, dot(0.017, 10));
+            }
+            for (i = 0; i <= 5; i++) shape(C[0], C[1], turn + i * Math.PI / 10, petal(0.232, 0.33, 0.026));
+            // a flower in each corner
+            var F = [0.17, 0.2];
+            shape(F[0], F[1], 0, dot(0.014, 10));
+            for (i = 0; i < 6; i++) shape(F[0], F[1], i * Math.PI / 3 + Math.PI / 6, petal(0.026, 0.088, 0.017));
+            // lattice between them, and a border
+            for (var gy = 0; gy < 14; gy++) {
+                for (var gx = 0; gx < 11; gx++) {
+                    var px = 0.095 + gx * 0.045 + (gy % 2) * 0.0225, py = 0.12 + gy * 0.041;
+                    if (px > 0.5 || py > 0.65) continue;
+                    if (Math.hypot(px - C[0], py - C[1]) < 0.355 || Math.hypot(px - F[0], py - F[1]) < 0.112) continue;
+                    shape(px, py, 0, [[-0.013, 0], [0, -0.015], [0.013, 0], [0, 0.015]]);
+                }
+            }
+            for (i = 0; i < 13; i++) shape(0.04, 0.1 + i * 0.045, 0, [[-0.012, 0.014], [0.014, 0], [-0.012, -0.014]]);
+            for (i = 0; i < 10; i++) shape(0.068 + i * 0.048, 0.072, 0, dot(0.0095, 8));
+            return cuts;
+        }
+
+        // A design as a short string of letters, and back
+        function papelWrite(state) {
+            var out = LINK_CHARS[state.folds * 4 + state.color];
+            state.cuts.forEach(function(cut) {
+                out += LINK_CHARS[cut.length];
+                cut.forEach(function(p) {
+                    var v = Math.round((p[0] + 0.05) * 365) * 512 + Math.round((p[1] + 0.05) * 365);
+                    out += LINK_CHARS[v >> 12] + LINK_CHARS[(v >> 6) & 63] + LINK_CHARS[v & 63];
+                });
+            });
+            return out;
+        }
+
+        function papelRead(text) {
+            var v = text.split('').map(function(ch) { return LINK_CHARS.indexOf(ch); });
+            if (v.length < 11 || v.length > 20000 || v.indexOf(-1) > -1 || v[0] > 11) return null;
+            var cuts = [], i = 1;
+            while (i < v.length) {
+                var n = v[i++], cut = [];
+                if (n < 3 || i + n * 3 > v.length || cuts.length >= 80) return null;
+                for (var k = 0; k < n; k++, i += 3) {
+                    var q = v[i] * 4096 + v[i + 1] * 64 + v[i + 2];
+                    cut.push([(q >> 9) / 365 - 0.05, (q & 511) / 365 - 0.05]);
+                }
+                cuts.push(cut);
+            }
+            return { folds: v[0] >> 2, color: v[0] & 3, cuts: cuts };
+        }
+
+        // Fewer points, same shape
+        function papelSimplify(points, slack) {
+            if (points.length < 3) return points;
+            var a = points[0], b = points[points.length - 1], far = 0, at = 0;
+            var len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+            for (var i = 1; i < points.length - 1; i++) {
+                var p = points[i];
+                var d = len < 1e-6
+                    ? Math.hypot(p[0] - a[0], p[1] - a[1])
+                    : Math.abs((b[0] - a[0]) * (a[1] - p[1]) - (a[0] - p[0]) * (b[1] - a[1])) / len;
+                if (d > far) { far = d; at = i; }
+            }
+            if (far <= slack) return [a, b];
+            return papelSimplify(points.slice(0, at + 1), slack).slice(0, -1).concat(papelSimplify(points.slice(at), slack));
+        }
+
+        function initPapel() {
+            var canvas = document.getElementById('papelCanvas');
+            var ctx2 = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            var W = canvas.width, H = canvas.height;
+            var running = true, animationId, t = 0, before = 0;
+            var state = papelState;
+            var openBtn = document.getElementById('papelOpen');
+            var undoBtn = document.getElementById('papelUndo');
+            var foldsBox = document.getElementById('papelFolds');
+            var colorBox = document.getElementById('papelColor');
+
+            var gift = incoming && papelRead(incoming);
+            incoming = null;
+            if (gift) {
+                state.folds = gift.folds;
+                state.color = gift.color;
+                state.cuts = gift.cuts;
+                state.open = true;
+            }
+            foldsBox.value = state.folds;
+            colorBox.value = state.color;
+
+            var folds, pw, ph, box, hang;   // the folded paper on the table, the open sheet on the string
+            var panel, panelTop, panelUnder;
+            var sheets = null;              // the open sheet in each colour
+            var line = null;                // the cut being made
+            var scraps = [];
+            var fold = state.open && !gift ? 1 : 0;   // 0 folded, 1 open
+            var target = state.open ? 1 : 0;
+            var waitFor = gift ? 0.9 : 0;
+            var light = { x: W * 0.5, y: H * 0.2, tx: W * 0.5, ty: H * 0.2 };
+            var air = 1, hung = fold;
+
+            function layout() {
+                folds = PAPEL.folds[state.folds];
+                pw = 1 / folds[0];
+                ph = PAPEL.h / folds[1];
+                var room = H - 56 - 34;
+                var s = Math.min(W * 0.82 / pw, room / ph, 640 / pw);
+                box = { x: (W - pw * s) / 2, y: 56 + (room - ph * s) / 2, s: s };
+                var size = Math.min(W * 0.72, H * 0.7 / PAPEL.h);
+                hang = { x: (W - size) / 2, y: H * (W < 700 ? 0.13 : 0.15), s: size };
+            }
+
+            function trim() {
+                panel = papelPanel(state, box.s * DPR);
+                panelTop = papelTint(panel, PAPEL.colors[state.color], 0);
+                panelUnder = papelTint(panel, PAPEL.colors[state.color], 0.45);
+                sheets = null;
+                buttons();
+            }
+
+            function press() {
+                if (sheets) return;
+                var mask = papelSheet(state, Math.min(1400, Math.max(box.s, hang.s) * DPR));
+                sheets = { mask: mask, dark: papelTint(mask, '#0E0B07', 0), tint: {} };
+                sheets.soft = papelShadow(mask);
+            }
+
+            function sheet(offset, shade) {
+                var c = (state.color + offset) % PAPEL.colors.length, key = c + ':' + (shade || 0);
+                if (!sheets.tint[key]) sheets.tint[key] = papelTint(sheets.mask, PAPEL.colors[c], shade || 0, folds);
+                return sheets.tint[key];
+            }
+
+            function buttons() {
+                openBtn.textContent = state.open ? 'Fold it back' : 'Open it';
+                undoBtn.disabled = state.open || !(state.cuts.length || state.last);
+            }
+
+            function toggle(open) {
+                state.open = open;
+                target = open ? 1 : 0;
+                line = null;
+                if (open) press();
+                buttons();
+                say('papel', open ? 'Move the light' : state.cuts.length ? 'Keep cutting' : 'Cut a shape out of the folded paper');
+            }
+
+            function pos(e) {
+                var rect = canvas.getBoundingClientRect();
+                return { x: (e.clientX - rect.left) * (W / rect.width), y: (e.clientY - rect.top) * (H / rect.height) };
+            }
+
+            function onPaper(p) {
+                return [
+                    Math.max(-0.04, Math.min(pw + 0.04, (p.x - box.x) / box.s)),
+                    Math.max(-0.04, Math.min(ph + 0.04, (p.y - box.y) / box.s))
+                ];
+            }
+
+            function finishCut() {
+                var pts = line, xs, ys;
+                line = null;
+                xs = pts.map(function(p) { return p[0]; });
+                ys = pts.map(function(p) { return p[1]; });
+                var wide = Math.max.apply(null, xs) - Math.min.apply(null, xs);
+                var tall = Math.max.apply(null, ys) - Math.min.apply(null, ys);
+                var cut = pts;
+                if (Math.max(wide, tall) < 12 / box.s) {
+                    // a tap is a hole punch
+                    cut = [];
+                    for (var i = 0; i < 12; i++) {
+                        cut.push([pts[0][0] + 9 / box.s * Math.cos(i * Math.PI / 6), pts[0][1] + 9 / box.s * Math.sin(i * Math.PI / 6)]);
+                    }
+                } else {
+                    for (var slack = 1.2 / box.s; cut.length > 60 || slack < 1.3 / box.s; slack *= 1.5) cut = papelSimplify(cut, slack);
+                    if (cut.length < 3) cut = [cut[0], [(cut[0][0] + cut[1][0]) / 2, (cut[0][1] + cut[1][1]) / 2], cut[1]];
+                }
+                var touches = cut.some(function(p) { return p[0] > 0 && p[0] < pw && p[1] > 0 && p[1] < ph; });
+                if (!touches) return;
+                if (state.cuts.length >= 80) { say('papel', 'This sheet can\u2019t take more cuts. Open it'); return; }
+                dropScrap(cut);
+                state.cuts.push(cut);
+                state.last = null;
+                trim();
+                say('papel', state.cuts.length < 3 ? 'Cut a few more, then open it' : 'Open it when you\u2019re ready');
+            }
+
+            function dropScrap(cut) {
+                var k = box.s * DPR;
+                var x0 = Math.min.apply(null, cut.map(function(p) { return p[0]; })), x1 = Math.max.apply(null, cut.map(function(p) { return p[0]; }));
+                var y0 = Math.min.apply(null, cut.map(function(p) { return p[1]; })), y1 = Math.max.apply(null, cut.map(function(p) { return p[1]; }));
+                var c = papelCanvas((x1 - x0) * k + 2, (y1 - y0) * k + 2), x = c.getContext('2d');
+                x.translate(-x0 * k, -y0 * k);
+                papelTrace(x, cut, k);
+                x.clip();
+                x.drawImage(panelTop, 0, 0);
+                scraps.push({
+                    img: c, x: box.x + (x0 + x1) / 2 * box.s, y: box.y + (y0 + y1) / 2 * box.s,
+                    vx: (Math.random() - 0.5) * 50, vy: -30, a: 0, va: (Math.random() - 0.5) * 3.4, age: 0
+                });
+            }
+
+            canvas.addEventListener('pointerdown', function(e) {
+                var p = pos(e);
+                try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+                if (state.open) { light.tx = p.x; light.ty = p.y; return; }
+                if (fold === 0) line = [onPaper(p)];
+            });
+            canvas.addEventListener('pointermove', function(e) {
+                var p = pos(e);
+                if (state.open) {
+                    air = Math.min(3.2, air + Math.hypot(p.x - light.tx, p.y - light.ty) / W * 1.6);
+                    light.tx = p.x;
+                    light.ty = p.y;
+                    return;
+                }
+                if (!line) return;
+                var q = onPaper(p), last = line[line.length - 1];
+                if (Math.hypot(q[0] - last[0], q[1] - last[1]) * box.s > 1.5 && line.length < 1500) line.push(q);
+            });
+            canvas.addEventListener('pointerup', function() { if (line) finishCut(); });
+            canvas.addEventListener('pointercancel', function() { line = null; });
+
+            function glow(x, y, r, a) {
+                var g = ctx2.createRadialGradient(x, y, 0, x, y, r);
+                g.addColorStop(0, 'rgba(226, 184, 122, ' + a + ')');
+                g.addColorStop(0.45, 'rgba(198, 150, 92, ' + a * 0.38 + ')');
+                g.addColorStop(1, 'rgba(168, 120, 70, 0)');
+                ctx2.fillStyle = g;
+                ctx2.fillRect(0, 0, W, H);
+            }
+
+            function drawFolded(alpha) {
+                var w = pw * box.s, h = ph * box.s;
+                ctx2.globalAlpha = alpha;
+                for (var i = 3; i > 0; i--) ctx2.drawImage(panelUnder, box.x + i * 1.7, box.y + i * 1.7, w, h);
+                ctx2.drawImage(panelTop, box.x, box.y, w, h);
+                // where the string goes, and which edges are folds
+                ctx2.setLineDash([3, 5]);
+                ctx2.lineWidth = 1;
+                ctx2.strokeStyle = 'rgba(14, 11, 7, 0.45)';
+                ctx2.beginPath();
+                ctx2.moveTo(box.x, box.y + PAPEL.hem * box.s);
+                ctx2.lineTo(box.x + w, box.y + PAPEL.hem * box.s);
+                ctx2.stroke();
+                ctx2.setLineDash([]);
+                ctx2.fillStyle = 'rgba(245, 243, 238, 0.55)';
+                ctx2.font = 'italic 15px Newsreader, Georgia, serif';
+                ctx2.textAlign = 'center';
+                ctx2.save();
+                ctx2.translate(box.x + w + 15, box.y + h / 2);
+                ctx2.rotate(Math.PI / 2);
+                ctx2.fillText('fold', 0, 0);
+                ctx2.restore();
+                if (folds[1] > 1) ctx2.fillText('fold', box.x + w / 2, box.y + h + 23);
+                ctx2.globalAlpha = 1;
+            }
+
+            function drawLine() {
+                if (!line) return;
+                ctx2.lineJoin = 'round';
+                ctx2.beginPath();
+                line.forEach(function(p) { ctx2.lineTo(box.x + p[0] * box.s, box.y + p[1] * box.s); });
+                ctx2.strokeStyle = '#0E0B07';
+                ctx2.lineWidth = 4;
+                ctx2.stroke();
+                ctx2.strokeStyle = '#FFF6E3';
+                ctx2.lineWidth = 1.6;
+                ctx2.stroke();
+                // how it will close
+                var a = line[0], b = line[line.length - 1];
+                ctx2.setLineDash([2, 5]);
+                ctx2.beginPath();
+                ctx2.moveTo(box.x + b[0] * box.s, box.y + b[1] * box.s);
+                ctx2.lineTo(box.x + a[0] * box.s, box.y + a[1] * box.s);
+                ctx2.stroke();
+                ctx2.setLineDash([]);
+            }
+
+            function drawScraps(dt) {
+                scraps = scraps.filter(function(s) { return s.age < 1.3; });
+                scraps.forEach(function(s) {
+                    s.age += dt;
+                    s.vy += 620 * dt;
+                    s.x += s.vx * dt;
+                    s.y += s.vy * dt;
+                    s.a += s.va * dt;
+                    ctx2.save();
+                    ctx2.globalAlpha = Math.max(0, 1 - s.age / 1.3);
+                    ctx2.translate(s.x, s.y);
+                    ctx2.rotate(s.a);
+                    ctx2.drawImage(s.img, -s.img.width / DPR / 2, -s.img.height / DPR / 2, s.img.width / DPR, s.img.height / DPR);
+                    ctx2.restore();
+                });
+            }
+
+            // One fold opens at a time: rows first, then the two halves
+            function drawOpening(p) {
+                var steps = [];
+                for (var r = folds[1]; r > 1; r /= 2) steps.push('y');
+                steps.push('x');
+                var at = p * steps.length, w = pw, h = ph, turn = 0, axis = null;
+                steps.forEach(function(step, i) {
+                    var q = Math.max(0, Math.min(1, at - i));
+                    if (q === 1) { if (step === 'x') w *= 2; else h *= 2; }
+                    else if (q > 0) { axis = step; turn = q; }
+                });
+                var e = p * p * (3 - 2 * p);
+                var s = box.s + (hang.s - box.s) * e;
+                turn = turn * turn * (3 - 2 * turn);
+                var c = -Math.cos(Math.PI * turn);
+                var tall = h * (axis === 'y' ? 1 + Math.max(0, c) : 1), wide = w * (axis === 'x' ? 1 + Math.max(0, c) : 1);
+                s = Math.min(s, (H - 70) / tall, (W - 16) / wide);
+                var left = Math.max(8, Math.min(W - 8 - wide * s, box.x + (hang.x - box.x) * e));
+                var top = Math.max(50, Math.min(H - 14 - tall * s, box.y + (hang.y - box.y) * e));
+                var tint = sheet(0), k = tint.width;
+                ctx2.drawImage(tint, 0, 0, w * k, h * k, left, top, w * s, h * s);
+                if (!axis) return;
+                ctx2.save();
+                if (axis === 'x') { ctx2.translate(left + w * s, top); ctx2.scale(c, 1); }
+                else { ctx2.translate(left, top + h * s); ctx2.scale(1, c); }
+                var sx = axis === 'x' ? w * k : 0, sy = axis === 'y' ? h * k : 0;
+                ctx2.drawImage(tint, sx, sy, w * k, h * k, 0, 0, w * s, h * s);
+                ctx2.globalAlpha = 0.5 * Math.sin(Math.PI * turn);
+                ctx2.drawImage(sheets.dark, sx, sy, w * k, h * k, 0, 0, w * s, h * s);
+                ctx2.restore();
+            }
+
+            function string(y, a) {
+                ctx2.beginPath();
+                ctx2.moveTo(0, y - 9);
+                ctx2.quadraticCurveTo(W / 2, y + 9, W, y - 9);
+                ctx2.strokeStyle = 'rgba(232, 228, 221, ' + a + ')';
+                ctx2.lineWidth = 1.2;
+                ctx2.stroke();
+            }
+
+            function flags(top, size, first, shade, row) {
+                var gap = size * 1.1, many = Math.ceil((W / 2 + size / 2) / gap);
+                for (var i = -many; i <= many; i++) {
+                    if (Math.abs(i) < first) continue;
+                    var cx = W / 2 + i * gap, bend = (cx - W / 2) / (W / 2);
+                    var y = top - 9 * bend * bend, late = Math.max(0, Math.min(1, hung * (2.2 + many * 0.35) - Math.abs(i) * 0.35 - (first ? 0.4 : 1)));
+                    if (late <= 0) continue;
+                    ctx2.globalAlpha = late;
+                    papelFlag(ctx2, sheet((Math.abs(i) + (first ? 0 : 1)) % 4, shade), cx, y - (1 - late) * 14, size, t, i * 1.7 + top, air, row);
+                    ctx2.globalAlpha = 1;
+                }
+            }
+
+            function drawHung(dt) {
+                hung = Math.min(1, hung + dt / 1.5);
+                light.x += (light.tx - light.x) * Math.min(1, dt * 7);
+                light.y += (light.ty - light.y) * Math.min(1, dt * 7);
+                air += (1 - air) * Math.min(1, dt * 0.9);
+                var cx = W / 2, cy = hang.y + hang.s * PAPEL.h / 2, w = hang.s;
+                glow(light.x, light.y, Math.max(W, H) * 0.72, 0.34);
+
+                // the shadow it throws on the wall
+                ctx2.globalAlpha = 0.6 * hung;
+                var sw = w * 1.12 * 1.4, sh = sw * PAPEL.h;
+                ctx2.drawImage(sheets.soft, cx - sw / 2 + (cx - light.x) * 0.16, cy - sh / 2 + (cy - light.y) * 0.13, sw, sh);
+                ctx2.globalAlpha = 1;
+
+                // more of your design down the street
+                var below = H - (hang.y + w * PAPEL.h);
+                if (below > 150) {
+                    var small = Math.min(w * 0.4, (below - 50) / PAPEL.h);
+                    string(H - small * PAPEL.h - 18, 0.2 * hung);
+                    flags(H - small * PAPEL.h - 18, small, 0, 0.5, 4);
+                }
+                string(hang.y + 5, 0.55 * hung);
+                flags(hang.y, w, 1, 0.42, 5);
+                papelFlag(ctx2, sheet(0), cx, hang.y, w, t, 0, air * hung, 3);
+
+                // the light in your hand
+                glow(light.x, light.y, 90, 0.16);
+                ctx2.beginPath();
+                ctx2.arc(light.x, light.y, 3.4, 0, Math.PI * 2);
+                ctx2.fillStyle = '#FFF6E3';
+                ctx2.shadowColor = '#E2B87A';
+                ctx2.shadowBlur = 16;
+                ctx2.fill();
+                ctx2.shadowBlur = 0;
+            }
+
+            function frame(now) {
+                if (!running) return;
+                var dt = Math.min(0.05, before ? (now - before) / 1000 : 0.016);
+                before = now;
+                t += dt;
+                if (waitFor > 0) waitFor -= dt;
+                else if (fold !== target) {
+                    var step = dt / (0.55 * (Math.log(folds[1]) / Math.LN2 + 1));
+                    fold = target > fold ? Math.min(1, fold + step) : Math.max(0, fold - step * 1.5);
+                    if (fold < 1) hung = 0;
+                }
+                ctx2.fillStyle = '#0E0B07';
+                ctx2.fillRect(0, 0, W, H);
+                if (fold === 0) {
+                    glow(W / 2, box.y + ph * box.s * 0.3, Math.max(W, H) * 0.6, 0.2);
+                    drawFolded(1);
+                    drawLine();
+                } else if (fold < 1) {
+                    glow(W / 2, H * 0.3, Math.max(W, H) * 0.66, 0.24);
+                    drawOpening(fold);
+                } else {
+                    drawHung(dt);
+                }
+                drawScraps(dt);
+                animationId = requestAnimationFrame(frame);
+            }
+
+            foldsBox.onchange = function() {
+                state.folds = +foldsBox.value;
+                layout();
+                trim();
+                if (state.open) press();
+            };
+            colorBox.onchange = function() {
+                state.color = +colorBox.value;
+                trim();
+                if (state.open) press();
+            };
+
+            layout();
+            trim();
+            if (state.open) press();
+            say('papel', gift ? 'Someone cut this for you'
+                : state.open ? 'Move the light'
+                : state.cuts.length ? 'Keep cutting' : 'Cut a shape out of the folded paper');
+            animationId = requestAnimationFrame(frame);
+
+            papelSystem = {
+                toggle: function() { toggle(!state.open); },
+                undo: function() {
+                    if (state.cuts.length) state.cuts.pop();
+                    else if (state.last) { state.cuts = state.last; state.last = null; }
+                    trim();
+                },
+                fresh: function() {
+                    if (state.cuts.length) state.last = state.cuts;
+                    state.cuts = [];
+                    fold = 0;
+                    scraps = [];
+                    toggle(false);
+                    trim();
+                },
+                save: function() {
+                    press();
+                    var c = papelCanvas(1200, 1500), x = c.getContext('2d'), w = 800;
+                    x.fillStyle = '#16110B';
+                    x.fillRect(0, 0, 1200, 1500);
+                    var g = x.createRadialGradient(600, 330, 0, 600, 330, 1150);
+                    g.addColorStop(0, 'rgba(226, 184, 122, 0.36)');
+                    g.addColorStop(0.5, 'rgba(198, 150, 92, 0.13)');
+                    g.addColorStop(1, 'rgba(168, 120, 70, 0)');
+                    x.fillStyle = g;
+                    x.fillRect(0, 0, 1200, 1500);
+                    x.globalAlpha = 0.6;
+                    x.drawImage(sheets.soft, -27, 40, 1254, 1630);
+                    x.globalAlpha = 1;
+                    x.beginPath();
+                    x.moveTo(0, 212);
+                    x.quadraticCurveTo(600, 248, 1200, 212);
+                    x.strokeStyle = 'rgba(232, 228, 221, 0.6)';
+                    x.lineWidth = 3;
+                    x.stroke();
+                    papelFlag(x, sheet(0), 600, 218, w, 0.6, 0, 0.5, 2);
+                    savePicture(c, 'papel-picado.png');
+                },
+                stop: function() { running = false; cancelAnimationFrame(animationId); }
+            };
+        }
+        function stopPapel() { if (papelSystem) { papelSystem.stop(); papelSystem = null; } }
+        pieceLink.papel = function() { return papelState.cuts.length ? papelWrite(papelState) : ''; };
+
+        // ===========================================================
+        // EL ORGANILLO — punch the paper, turn the crank
+        // A strip is a list of steps; each step is a set of holes, one bit per pipe.
+        // ===========================================================
+        var organilloSystem = null;
+        var ORG = {
+            midi: [48, 53, 58, 60, 62, 64, 65, 67, 69, 70, 72, 74],
+            names: ['do', 'fa', 'si\u266D', 'do', 're', 'mi', 'fa', 'sol', 'la', 'si\u266D', 'do', 're'],
+            // no street organ is quite in tune
+            cents: [-5, 4, -7, 3, -4, 6, -2, 5, -6, 4, -3, 7],
+            bass: 3,        // the first three pipes carry the bass
+            turn: 6         // one turn of the crank is one bar
+        };
+
+        // Notes as [midi, eighths]; bass as [step, midi]
+        function orgStrip(length, melody, bass) {
+            var strip = [], at = 0;
+            for (var i = 0; i < length; i++) strip.push(0);
+            melody.forEach(function(n) {
+                strip[at % length] |= 1 << ORG.midi.indexOf(n[0]);
+                at += n[1];
+            });
+            bass.forEach(function(b) { strip[b[0] % length] |= 1 << ORG.midi.indexOf(b[1]); });
+            return strip;
+        }
+
+        // Both tunes are traditional
+        var ORG_TUNES = {
+            cucaracha: {
+                pace: 5.4,
+                make: function() {
+                    return orgStrip(48, [
+                        [60, 1], [60, 1], [60, 1], [65, 2], [69, 1], [60, 1], [60, 1], [60, 1], [65, 2], [69, 4],
+                        [65, 1], [65, 1], [64, 1], [64, 1], [62, 1], [62, 1], [60, 3],
+                        [60, 1], [60, 1], [60, 1], [64, 2], [67, 1], [60, 1], [60, 1], [60, 1], [64, 2], [67, 4],
+                        [72, 1], [74, 1], [72, 1], [70, 1], [69, 1], [67, 1], [65, 3]
+                    ], [[3, 53], [9, 53], [15, 53], [21, 48], [27, 48], [33, 48], [39, 48], [45, 53]]);
+                }
+            },
+            mananitas: {
+                pace: 3.5,
+                make: function() {
+                    return orgStrip(96, [
+                        [60, 1], [60, 1], [65, 3], [65, 1], [64, 1], [65, 1], [67, 3], [64, 1], [65, 1], [67, 1],
+                        [69, 3], [65, 1], [67, 1], [69, 1], [70, 4], [70, 1], [70, 1],
+                        [69, 3], [67, 1], [65, 1], [64, 1], [67, 2], [65, 1], [64, 1], [65, 1], [67, 1],
+                        [69, 2], [70, 2], [67, 2], [65, 4], [69, 2],
+                        [67, 2], [64, 1], [64, 1], [65, 1], [67, 1], [69, 2], [65, 2], [69, 2],
+                        [67, 2], [64, 1], [64, 1], [65, 1], [67, 1], [69, 4], [65, 1], [65, 1],
+                        [70, 3], [70, 1], [72, 1], [70, 1], [69, 2], [65, 1], [64, 1], [65, 1], [67, 1],
+                        [69, 2], [70, 2], [67, 2], [65, 4]
+                    ], [[2, 53], [8, 48], [14, 53], [20, 58], [26, 53], [32, 48], [38, 53], [42, 48], [44, 53], [50, 48],
+                        [56, 53], [62, 48], [68, 53], [74, 58], [80, 53], [86, 53], [90, 48], [92, 53]]);
+                }
+            },
+            own: {
+                pace: 5,
+                make: function() { return orgStrip(48, [], []); }
+            }
+        };
+        var orgState = { tune: 'cucaracha', strips: {}, pos: -2.5 };
+
+        function orgPaper() {
+            if (!orgState.strips[orgState.tune]) orgState.strips[orgState.tune] = ORG_TUNES[orgState.tune].make();
+            return orgState.strips[orgState.tune];
+        }
+
+        // How long a pipe sounds: until the next hole of its kind, so tunes stay sung
+        function orgLength(strip, step, row) {
+            var kind = (1 << ORG.bass) - 1, max = row < ORG.bass ? 3 : 4;
+            var group = row < ORG.bass ? kind : ~kind;
+            for (var n = 1; n < max; n++) if (strip[(step + n) % strip.length] & group) break;
+            return n - 0.14;
+        }
+
+        // The pipes. Air comes from the crank: when it stops, notes sag and fade.
+        function orgPipes(ac) {
+            var out = ac.createGain(), soft = ac.createBiquadFilter(), sway = ac.createGain();
+            var press = ac.createDynamicsCompressor(), room = ac.createConvolver(), wet = ac.createGain();
+            var lfo = ac.createOscillator(), depth = ac.createGain();
+            out.gain.value = 0.8;
+            soft.type = 'lowpass';
+            soft.frequency.value = 4600;
+            sway.gain.value = 0.93;
+            lfo.frequency.value = 5.3;
+            depth.gain.value = 0.06;
+            lfo.connect(depth);
+            depth.connect(sway.gain);
+            lfo.start();
+            press.threshold.value = -16;
+            press.ratio.value = 4;
+            // a street, with walls on both sides
+            var len = Math.floor(ac.sampleRate * 1.1), echo = ac.createBuffer(2, len, ac.sampleRate);
+            for (var ch = 0; ch < 2; ch++) {
+                var data = echo.getChannelData(ch);
+                for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2);
+            }
+            room.buffer = echo;
+            wet.gain.value = 0.2;
+            out.connect(soft);
+            soft.connect(sway);
+            sway.connect(press);
+            sway.connect(room);
+            room.connect(wet);
+            wet.connect(press);
+            press.connect(ac.destination);
+
+            var breath = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.06), ac.sampleRate), b = breath.getChannelData(0);
+            for (i = 0; i < b.length; i++) b[i] = (Math.random() * 2 - 1) * (1 - i / b.length);
+
+            return {
+                play: function(row, when) {
+                    var t = when === undefined ? ac.currentTime : when;
+                    var f = 440 * Math.pow(2, (ORG.midi[row] - 69) / 12), low = row < ORG.bass;
+                    var gain = ac.createGain(), oscs = [];
+                    var peak = low ? 0.2 : 0.23;
+                    gain.gain.setValueAtTime(0, t);
+                    gain.gain.linearRampToValueAtTime(peak * 1.12, t + 0.022);
+                    gain.gain.linearRampToValueAtTime(peak, t + 0.09);
+                    // small speakers lose the lowest notes, so the bass leans on its overtones
+                    [[1, 'triangle', 1], [2, 'sine', low ? 0.6 : 0.32], [3, 'sine', low ? 0.32 : 0.13], [4, 'sine', low ? 0.14 : 0.06]].forEach(function(p) {
+                        var o = ac.createOscillator(), g = ac.createGain();
+                        o.type = p[1];
+                        o.frequency.value = f * p[0];
+                        o.detune.value = ORG.cents[row];
+                        g.gain.value = p[2];
+                        o.connect(g);
+                        g.connect(gain);
+                        o.start(t);
+                        oscs.push(o);
+                    });
+                    var puff = ac.createBufferSource(), band = ac.createBiquadFilter(), pg = ac.createGain();
+                    puff.buffer = breath;
+                    band.type = 'bandpass';
+                    band.frequency.value = f * 2.5;
+                    pg.gain.value = 0.05;
+                    puff.connect(band);
+                    band.connect(pg);
+                    pg.connect(out);
+                    puff.start(t);
+                    gain.connect(out);
+                    return function(sag, at) {
+                        var r = at === undefined ? ac.currentTime : at;
+                        gain.gain.cancelScheduledValues(r);
+                        gain.gain.setTargetAtTime(0, r, sag ? 0.13 : 0.035);
+                        oscs.forEach(function(o) {
+                            if (sag) o.detune.setTargetAtTime(ORG.cents[row] - 140, r, 0.22);
+                            o.stop(r + (sag ? 0.9 : 0.3));
+                        });
+                    };
+                },
+                close: function() {
+                    out.gain.setTargetAtTime(0, ac.currentTime, 0.05);
+                    setTimeout(function() { lfo.stop(); press.disconnect(); }, 500);
+                }
+            };
+        }
+
+        // The machine: pipes on the left, one per row of the paper that runs into them
+        function drawOrganillo(ctx, g, strip, pos, lit, crank) {
+            var rows = ORG.midi.length, bottom = g.top + rows * g.row, i, y;
+            function rowY(r) { return g.top + (rows - 1 - r + 0.5) * g.row; }
+
+            // paper
+            var pad = g.row * 0.45;
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(g.read, g.top - pad, g.right - g.read, bottom - g.top + pad * 2);
+            ctx.clip();
+            var sheen = ctx.createLinearGradient(g.read, 0, g.right, 0);
+            sheen.addColorStop(0, '#E9DDC3');
+            sheen.addColorStop(0.5, '#D3C5A8');
+            sheen.addColorStop(1, '#8C7F68');
+            ctx.fillStyle = sheen;
+            ctx.fillRect(g.read, g.top - pad, g.right - g.read, bottom - g.top + pad * 2);
+            ctx.lineWidth = 1;
+            for (i = 0; i <= rows; i++) {
+                y = g.top + i * g.row;
+                ctx.strokeStyle = i === rows - ORG.bass ? 'rgba(80, 52, 20, 0.32)' : 'rgba(80, 52, 20, 0.13)';
+                ctx.beginPath();
+                ctx.moveTo(g.read, y);
+                ctx.lineTo(g.right, y);
+                ctx.stroke();
+            }
+            var from = Math.floor(pos) - 1, to = Math.ceil(pos + (g.right - g.read) / g.step) + 1;
+            for (var s = from; s <= to; s++) {
+                var x = g.read + (s - pos) * g.step, step = ((s % strip.length) + strip.length) % strip.length;
+                var bar = step % ORG.turn === (g.pickup || 0);
+                ctx.strokeStyle = 'rgba(80, 52, 20, ' + (bar ? 0.34 : 0.1) + ')';
+                ctx.beginPath();
+                ctx.moveTo(x - g.step / 2, g.top - (bar ? pad : 0));
+                ctx.lineTo(x - g.step / 2, bottom + (bar ? pad : 0));
+                ctx.stroke();
+                if (step === 0) {
+                    // where the loop is glued
+                    ctx.fillStyle = 'rgba(80, 52, 20, 0.14)';
+                    ctx.fillRect(x - g.step / 2 - g.step * 0.22, g.top - pad, g.step * 0.22, bottom - g.top + pad * 2);
+                }
+                for (var r = 0; r < rows; r++) {
+                    if (!(strip[step] & (1 << r))) continue;
+                    var hw = g.step * 0.68, hh = g.row * 0.54;
+                    y = rowY(r);
+                    ctx.beginPath();
+                    ctx.roundRect ? ctx.roundRect(x - hw / 2, y - hh / 2, hw, hh, hh / 2) : ctx.rect(x - hw / 2, y - hh / 2, hw, hh);
+                    ctx.fillStyle = '#150F08';
+                    ctx.fill();
+                    ctx.strokeStyle = 'rgba(255, 246, 227, 0.4)';
+                    ctx.stroke();
+                }
+            }
+            ctx.restore();
+
+            // pipes
+            var longest = g.read - g.row * 0.5 - g.left;
+            for (r = 0; r < rows; r++) {
+                y = rowY(r);
+                var len = longest * (1 - 0.04 * r), px = g.read - g.row * 0.5, ph = g.row * 0.66;
+                ctx.beginPath();
+                ctx.rect(px - len, y - ph / 2, len, ph);
+                ctx.fillStyle = 'rgba(214, 178, 124, ' + (0.05 + lit[r] * 0.62).toFixed(3) + ')';
+                if (lit[r] > 0.05) { ctx.shadowColor = 'rgba(226, 184, 122, 0.9)'; ctx.shadowBlur = 22 * lit[r]; }
+                ctx.fill();
+                ctx.shadowBlur = 0;
+                ctx.strokeStyle = 'rgba(214, 178, 124, ' + (0.42 + lit[r] * 0.5).toFixed(3) + ')';
+                ctx.stroke();
+                // the mouth of the pipe
+                ctx.beginPath();
+                ctx.moveTo(px - len + ph * 0.7, y - ph / 2);
+                ctx.lineTo(px - len + ph * 1.1, y);
+                ctx.lineTo(px - len + ph * 0.7, y + ph / 2);
+                ctx.stroke();
+                if (g.labels) {
+                    ctx.fillStyle = lit[r] > 0.4 ? '#16110B' : 'rgba(245, 243, 238, 0.62)';
+                    ctx.font = '11px "JetBrains Mono", monospace';
+                    ctx.textAlign = 'right';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(ORG.names[r], px - 7, y + 0.5);
+                    ctx.textBaseline = 'alphabetic';
+                }
+            }
+
+            // the bar that reads the paper
+            var brass = ctx.createLinearGradient(g.read - g.row * 0.32, 0, g.read + g.row * 0.16, 0);
+            brass.addColorStop(0, '#6E5430');
+            brass.addColorStop(0.45, '#E9C88F');
+            brass.addColorStop(1, '#7A5E37');
+            ctx.fillStyle = brass;
+            ctx.fillRect(g.read - g.row * 0.32, g.top - pad * 1.6, g.row * 0.48, bottom - g.top + pad * 3.2);
+
+            // the crank
+            if (!crank) return;
+            var a = pos / ORG.turn * Math.PI * 2 - Math.PI / 2, R = crank.r;
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = 'rgba(214, 178, 124, 0.3)';
+            [1, 0.9].forEach(function(k) {
+                ctx.beginPath();
+                ctx.arc(crank.x, crank.y, R * k, 0, Math.PI * 2);
+                ctx.stroke();
+            });
+            for (i = 0; i < 24; i++) {
+                var ta = a + i * Math.PI / 12;
+                ctx.beginPath();
+                ctx.moveTo(crank.x + Math.cos(ta) * R * 0.9, crank.y + Math.sin(ta) * R * 0.9);
+                ctx.lineTo(crank.x + Math.cos(ta) * R, crank.y + Math.sin(ta) * R);
+                ctx.stroke();
+            }
+            var hx = crank.x + Math.cos(a) * R * 0.76, hy = crank.y + Math.sin(a) * R * 0.76;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#8E6E42';
+            ctx.lineWidth = Math.max(3, R * 0.11);
+            ctx.beginPath();
+            ctx.moveTo(crank.x, crank.y);
+            ctx.lineTo(hx, hy);
+            ctx.stroke();
+            ctx.lineCap = 'butt';
+            ctx.beginPath();
+            ctx.arc(crank.x, crank.y, R * 0.11, 0, Math.PI * 2);
+            ctx.fillStyle = '#C8A46C';
+            ctx.fill();
+            var knob = ctx.createRadialGradient(hx - R * 0.06, hy - R * 0.07, 0, hx, hy, R * 0.21);
+            knob.addColorStop(0, '#FFF0CF');
+            knob.addColorStop(0.5, '#D6B27C');
+            knob.addColorStop(1, '#7F6138');
+            ctx.beginPath();
+            ctx.arc(hx, hy, R * 0.2, 0, Math.PI * 2);
+            ctx.fillStyle = knob;
+            ctx.fill();
+            if (crank.invite > 0) {
+                // which way it goes
+                ctx.lineWidth = 1.6;
+                ctx.strokeStyle = 'rgba(255, 240, 207, ' + (crank.invite * 0.75).toFixed(3) + ')';
+                ctx.beginPath();
+                ctx.arc(crank.x, crank.y, R * 0.76, a + 0.42, a + 1.35);
+                ctx.stroke();
+                var tx = crank.x + Math.cos(a + 1.35) * R * 0.76, ty = crank.y + Math.sin(a + 1.35) * R * 0.76, d = a + 1.35 + Math.PI / 2;
+                ctx.beginPath();
+                ctx.moveTo(tx + Math.cos(d + 2.5) * 10, ty + Math.sin(d + 2.5) * 10);
+                ctx.lineTo(tx, ty);
+                ctx.lineTo(tx + Math.cos(d - 2.5) * 10, ty + Math.sin(d - 2.5) * 10);
+                ctx.stroke();
+            }
+            ctx.lineWidth = 1;
+        }
+
+        function orgWrite(strip) {
+            var out = '';
+            strip.forEach(function(v) { out += LINK_CHARS[v >> 6] + LINK_CHARS[v & 63]; });
+            return LINK_CHARS[strip.length / ORG.turn] + out.replace(/(AA)+$/, '');
+        }
+
+        function orgRead(text) {
+            var v = text.split('').map(function(ch) { return LINK_CHARS.indexOf(ch); });
+            var length = v[0] * ORG.turn;
+            if (v.indexOf(-1) > -1 || v.length < 3 || v.length % 2 === 0 || !length || (v.length - 1) / 2 > length) return null;
+            var strip = [];
+            for (var i = 0; i < length; i++) strip.push(((v[1 + i * 2] || 0) << 6) | (v[2 + i * 2] || 0));
+            return strip;
+        }
+
+        function initOrganillo() {
+            var canvas = document.getElementById('organilloCanvas');
+            var ctx2 = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            var W = canvas.width, H = canvas.height;
+            var running = true, animationId, before = 0;
+            var tuneBox = document.getElementById('orgTune');
+            var selfBtn = document.getElementById('orgSelf');
+            var rows = ORG.midi.length;
+
+            var gift = incoming && orgRead(incoming);
+            incoming = null;
+            if (gift) {
+                orgState.tune = 'own';
+                orgState.strips.own = gift;
+                orgState.pos = -2.5;
+            }
+            tuneBox.value = orgState.tune;
+
+            // Beside the paper on wide screens, under it on phones
+            var beside = W >= 700;
+            var g = { left: beside ? 28 : 10, top: 66, labels: true };
+            g.row = beside ? Math.min(36, (H - g.top - 34) / rows) : Math.min(27, (H * 0.6 - g.top) / rows);
+            g.step = Math.max(24, g.row * 1.06);
+            g.read = beside ? Math.min(270, W * 0.22) : 112;
+            g.right = beside ? W - Math.min(330, W * 0.29) : W;
+            var bottom = g.top + rows * g.row;
+            var crank = beside
+                ? { x: (g.right + W) / 2, y: g.top + rows * g.row / 2, r: Math.min(118, (W - g.right) * 0.4, H * 0.32) }
+                : { x: W / 2, y: (bottom + H) / 2 + 6, r: Math.min(104, (H - bottom) / 2 - 22) };
+            crank.invite = 1;
+
+            var strip = orgPaper(), pos = orgState.pos, target = pos, speed = 0;
+            var turning = null, pulling = null, self = false, idle = 0, clock = 0;
+            var voices = [], lit = ORG.midi.map(function() { return 0; });
+            var chads = [];
+            var pipes = null, ac = null;
+
+            function wake() {
+                ac = labAudio.get();
+                if (!pipes) pipes = orgPipes(ac);
+            }
+
+            function sound(row, length) {
+                voices = voices.filter(function(v) {
+                    if (v.row !== row) return true;
+                    if (v.release) v.release(false);
+                    return false;
+                });
+                var release = pipes && ac.state === 'running' ? pipes.play(row) : null;
+                voices.push({ row: row, from: pos, length: length, release: release, age: 0 });
+            }
+
+            function readStep(s) {
+                var step = ((s % strip.length) + strip.length) % strip.length, holes = strip[step];
+                for (var r = 0; r < rows; r++) if (holes & (1 << r)) sound(r, orgLength(strip, step, r));
+            }
+
+            function point(e) {
+                var rect = canvas.getBoundingClientRect();
+                return { x: (e.clientX - rect.left) * (W / rect.width), y: (e.clientY - rect.top) * (H / rect.height) };
+            }
+
+            function punch(p) {
+                var row = rows - 1 - Math.floor((p.y - g.top) / g.row);
+                if (row < 0 || row >= rows) return;
+                var s = Math.round(pos + (p.x - g.read) / g.step), step = ((s % strip.length) + strip.length) % strip.length;
+                strip[step] ^= 1 << row;
+                if (strip[step] & (1 << row)) {
+                    sound(row, 1);
+                    voices[voices.length - 1].tap = true;
+                    chads.push({ x: g.read + (s - pos) * g.step, y: p.y, vx: (Math.random() - 0.5) * 60, vy: -60, age: 0 });
+                }
+                say('organillo', 'Now turn the crank');
+            }
+
+            canvas.addEventListener('pointerdown', function(e) {
+                wake();
+                var p = point(e);
+                try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+                if (Math.hypot(p.x - crank.x, p.y - crank.y) < crank.r * 1.35) {
+                    turning = Math.atan2(p.y - crank.y, p.x - crank.x);
+                    crank.invite = 0;
+                    setSelf(false);
+                } else if (p.x > g.read && p.x < g.right && p.y > g.top - 12 && p.y < bottom + 12) {
+                    pulling = { x: p.x, start: p, at: target, moved: false };
+                }
+            });
+            canvas.addEventListener('pointermove', function(e) {
+                if (turning === null && !pulling) return;
+                var p = point(e);
+                if (turning !== null) {
+                    var a = Math.atan2(p.y - crank.y, p.x - crank.x), d = a - turning;
+                    if (d > Math.PI) d -= Math.PI * 2;
+                    if (d < -Math.PI) d += Math.PI * 2;
+                    turning = a;
+                    target += d / (Math.PI * 2) * ORG.turn;
+                } else {
+                    if (!pulling.moved && Math.abs(p.x - pulling.start.x) < 9) return;
+                    if (!pulling.moved) { pulling.moved = true; pulling.x = p.x; setSelf(false); }
+                    target -= (p.x - pulling.x) / g.step;
+                    pulling.x = p.x;
+                }
+            });
+            function letGo(e) {
+                if (pulling && !pulling.moved && e.type === 'pointerup') punch(pulling.start);
+                turning = pulling = null;
+            }
+            canvas.addEventListener('pointerup', letGo);
+            canvas.addEventListener('pointercancel', letGo);
+
+            function setSelf(on) {
+                self = on;
+                selfBtn.textContent = on ? 'Stop' : 'Turn it for me';
+                if (on) crank.invite = 0;
+            }
+
+            function advance(dt) {
+                var held = turning !== null || (pulling && pulling.moved);
+                if (self) target += ORG_TUNES[orgState.tune].pace * dt;
+                else if (!held) { target += speed * dt; speed *= Math.exp(-dt * 3.4); if (Math.abs(speed) < 0.15) speed = 0; }
+                // the paper has weight: it never jumps
+                var move = Math.max(-16 * dt, Math.min(16 * dt, target - pos)), was = pos;
+                pos += move;
+                if (Math.abs(target - pos) > 3) target = pos + (target > pos ? 3 : -3);
+                if (held || self) speed += (move / dt - speed) * Math.min(1, dt * 12);
+                var s;
+                if (pos > was) for (s = Math.floor(was) + 1; s <= pos; s++) readStep(s);
+                else if (pos < was) for (s = Math.ceil(was) - 1; s >= pos; s--) readStep(s);
+                idle = Math.abs(move / dt) < 0.25 ? idle + dt : 0;
+
+                voices = voices.filter(function(v) {
+                    v.age += dt;
+                    var over = v.tap ? v.age > 0.32 : Math.abs(pos - v.from) >= v.length;
+                    var dry = !v.tap && idle > 0.28;
+                    if (over || dry) { if (v.release) v.release(dry && !over); return false; }
+                    return true;
+                });
+                for (var r = 0; r < rows; r++) lit[r] *= Math.exp(-dt * 9);
+                voices.forEach(function(v) { lit[v.row] = Math.max(lit[v.row], 1 - Math.min(0.35, v.age * 0.5)); });
+            }
+
+            function frame(now) {
+                if (!running) return;
+                var dt = Math.max(0.001, Math.min(0.05, before ? (now - before) / 1000 : 0.016));
+                before = now;
+                clock += dt;
+                advance(dt);
+                orgState.pos = pos;
+
+                ctx2.fillStyle = '#0E0B07';
+                ctx2.fillRect(0, 0, W, H);
+                var lamp = ctx2.createRadialGradient(g.read, g.top, 0, g.read, g.top, Math.max(W, H) * 0.75);
+                lamp.addColorStop(0, 'rgba(226, 184, 122, 0.17)');
+                lamp.addColorStop(1, 'rgba(168, 120, 70, 0)');
+                ctx2.fillStyle = lamp;
+                ctx2.fillRect(0, 0, W, H);
+
+                g.pickup = orgState.tune === 'cucaracha' ? 3 : orgState.tune === 'mananitas' ? 2 : 0;
+                var shown = { x: crank.x, y: crank.y, r: crank.r, invite: crank.invite * (0.6 + 0.4 * Math.sin(clock * 3)) };
+                drawOrganillo(ctx2, g, strip, pos, lit, shown);
+
+                chads = chads.filter(function(c) { return c.age < 1; });
+                chads.forEach(function(c) {
+                    c.age += dt;
+                    c.vy += 520 * dt;
+                    c.x += c.vx * dt;
+                    c.y += c.vy * dt;
+                    ctx2.globalAlpha = 1 - c.age;
+                    ctx2.fillStyle = '#E9DDC3';
+                    ctx2.beginPath();
+                    ctx2.ellipse(c.x, c.y, g.step * 0.3, g.row * 0.24, c.age * 5, 0, Math.PI * 2);
+                    ctx2.fill();
+                    ctx2.globalAlpha = 1;
+                });
+                animationId = requestAnimationFrame(frame);
+            }
+
+            tuneBox.onchange = function() {
+                orgState.tune = tuneBox.value;
+                strip = orgPaper();
+                pos = target = -2.5;
+                speed = 0;
+                if (orgState.tune === 'own' && !strip.some(Boolean)) say('organillo', 'Tap the paper to punch your tune');
+                else say('organillo', 'Turn the crank');
+            };
+
+            wake();
+            setSelf(false);
+            var silent = navigator.userActivation && !navigator.userActivation.hasBeenActive;
+            say('organillo', gift ? 'A tune for you. ' + (silent ? 'Tap once, then turn the crank' : 'Turn the crank')
+                : silent ? 'Tap once for sound, then turn the crank' : 'Turn the crank, or tap the paper to punch a note');
+            animationId = requestAnimationFrame(frame);
+
+            organilloSystem = {
+                self: function() { wake(); setSelf(!self); },
+                clean: function() {
+                    orgState.strips[orgState.tune] = ORG_TUNES[orgState.tune].make();
+                    strip = orgPaper();
+                    pos = target = -2.5;
+                    speed = 0;
+                },
+                stop: function() {
+                    running = false;
+                    cancelAnimationFrame(animationId);
+                    voices.forEach(function(v) { if (v.release) v.release(false); });
+                    if (pipes) pipes.close();
+                }
+            };
+        }
+        function stopOrganillo() { if (organilloSystem) { organilloSystem.stop(); organilloSystem = null; } }
+        pieceLink.organillo = function() {
+            var strip = orgPaper();
+            return strip.some(Boolean) ? orgWrite(strip) : '';
+        };
 
         // =====================================================
         // MINI-PREVIEW SYSTEM — Live canvases on experiment cards
@@ -2825,6 +4195,64 @@
                 }
             }
 
+            // -- PAPEL PICADO PREVIEW (a street of it) --
+            var ppCanvas = document.getElementById('previewPapel');
+            var ppCtx = ppCanvas ? ppCanvas.getContext('2d') : null;
+            var ppSheets = null, ppSoft = null, ppTime = 0;
+
+            function renderPreviewPapel() {
+                if (!ppCtx) return;
+                var W = ppCanvas.width, H = ppCanvas.height, size = H * 0.64, gap = size * 1.09, top = H * 0.085;
+                if (!ppSheets) {
+                    var mask = papelSheet({ folds: 1, cuts: papelSample() }, size * ppCanvas._scale);
+                    ppSheets = PAPEL.colors.map(function(color) { return papelTint(mask, color, 0, PAPEL.folds[1]); });
+                    ppSoft = papelShadow(mask);
+                }
+                ppTime += 0.018 * frameSkip;
+                ppCtx.fillStyle = '#0E0B07';
+                ppCtx.fillRect(0, 0, W, H);
+                var lamp = ppCtx.createRadialGradient(W / 2, H * 0.2, 0, W / 2, H * 0.2, W * 0.6);
+                lamp.addColorStop(0, 'rgba(226, 184, 122, 0.36)');
+                lamp.addColorStop(1, 'rgba(168, 120, 70, 0)');
+                ppCtx.fillStyle = lamp;
+                ppCtx.fillRect(0, 0, W, H);
+                var many = Math.ceil((W / 2 + size / 2) / gap), i;
+                ppCtx.globalAlpha = 0.4;
+                for (i = -many; i <= many; i++) {
+                    ppCtx.drawImage(ppSoft, W / 2 + i * gap * 1.04 - size * 0.74, top + 10 - size * 0.27, size * 1.48, size * 1.48 * PAPEL.h);
+                }
+                ppCtx.globalAlpha = 1;
+                ppCtx.beginPath();
+                ppCtx.moveTo(0, top - 3);
+                ppCtx.quadraticCurveTo(W / 2, top + 7, W, top - 3);
+                ppCtx.strokeStyle = 'rgba(232, 228, 221, 0.55)';
+                ppCtx.lineWidth = 0.7;
+                ppCtx.stroke();
+                for (i = -many; i <= many; i++) {
+                    var bend = i * gap / (W / 2);
+                    papelFlag(ppCtx, ppSheets[(i + 40) % 4], W / 2 + i * gap, top - 5 * bend * bend, size, ppTime, i * 1.7, 1, 3);
+                }
+            }
+
+            // -- EL ORGANILLO PREVIEW (someone else is turning it) --
+            var ogCanvas = document.getElementById('previewOrganillo');
+            var ogCtx = ogCanvas ? ogCanvas.getContext('2d') : null;
+            var ogStrip = ORG_TUNES.cucaracha.make(), ogPos = 3, ogLit = ORG.midi.map(function() { return 0; });
+
+            function renderPreviewOrganillo() {
+                if (!ogCtx) return;
+                var W = ogCanvas.width, H = ogCanvas.height, was = Math.floor(ogPos);
+                ogPos += 0.045 * frameSkip;
+                ogLit = ogLit.map(function(v) { return v * Math.pow(0.95, frameSkip); });
+                if (Math.floor(ogPos) !== was) {
+                    ogLit = ogLit.map(function(v, r) { return ogStrip[Math.floor(ogPos) % ogStrip.length] & (1 << r) ? 1 : v; });
+                }
+                ogCtx.fillStyle = '#0E0B07';
+                ogCtx.fillRect(0, 0, W, H);
+                drawOrganillo(ogCtx, { left: 10, top: 16, row: 10.6, step: 12.5, read: W * 0.27, right: W * 0.7, pickup: 3 },
+                    ogStrip, ogPos, ogLit, { x: W * 0.85, y: H / 2, r: W * 0.115, invite: 0 });
+            }
+
             // -- SHARED ANIMATION LOOP with IntersectionObserver gating --
             var previewCards = document.querySelectorAll('.experiment-preview');
             var previewObserver = new IntersectionObserver(function(entries) {
@@ -2855,6 +4283,8 @@
                     if (visiblePreviews['previewFireflies']) renderPreviewFireflies();
                     if (visiblePreviews['previewLamp']) renderPreviewLamp();
                     if (visiblePreviews['previewTorno']) renderPreviewTorno();
+                    if (visiblePreviews['previewPapel']) renderPreviewPapel();
+                    if (visiblePreviews['previewOrganillo']) renderPreviewOrganillo();
                 }
                 requestAnimationFrame(previewLoop);
             }
@@ -2869,6 +4299,8 @@
                 renderPreviewFireflies();
                 renderPreviewLamp();
                 renderPreviewTorno();
+                renderPreviewPapel();
+                renderPreviewOrganillo();
             } else {
                 requestAnimationFrame(previewLoop);
             }
@@ -3544,9 +4976,15 @@
             ctx: null,
             get: function() {
                 if (!this.ctx) {
-                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    // iPhone: these are instruments, so play with the ringer off too
+                    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+                    var ctx = this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    // phones only let sound start when a finger lifts
+                    ['pointerup', 'touchend', 'click'].forEach(function(type) {
+                        document.addEventListener(type, function() { if (ctx.state !== 'running') ctx.resume().catch(function() {}); }, true);
+                    });
                 }
-                if (this.ctx.state === 'suspended') this.ctx.resume();
+                if (this.ctx.state !== 'running') this.ctx.resume().catch(function() {});
                 return this.ctx;
             }
         };
@@ -3706,6 +5144,7 @@
                 }
             }
 
+            labAudio.get();   // opening the piece is the tap that wakes the sound
             canvas.addEventListener('pointerdown', function(e) { startAudio(); pointer(e, true); canvas.setPointerCapture(e.pointerId); });
             canvas.addEventListener('pointermove', function(e) { pointer(e); });
             canvas.addEventListener('pointerup', function(e) { pointer(e, false); });
