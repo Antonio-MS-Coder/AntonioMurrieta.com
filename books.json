@@ -3897,6 +3897,762 @@
       "favoriteQuote": "Thirty is not the new twenty.",
       "personalNotes": "Read it at exactly the right time. The argument that your twenties actually count lit a fire under me to be more intentional.",
       "currentlyReading": false
+    },
+    {
+      "id": 158,
+      "title": "Careless People",
+      "author": "Sarah Wynn-Williams",
+      "category": "technology",
+      "rating": 5,
+      "coverImage": "book-covers/2026/19 Careless People.jpg",
+      "coverEmoji": "🦈",
+      "coverGradient": "linear-gradient(135deg, #1f3f8f 0%, #d9d4c5 100%)",
+      "summary": "In this memoir the author tells her story as a former director of public policy at Facebook. She goes from being an idealist who believed the platform could change the world, to narrating from the inside how power, growth and lack of accountability shaped decisions that affected entire countries.",
+      "tags": [
+        "Technology",
+        "Power",
+        "Memoir"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Readers interested in technology, politics, and what happens behind closed doors",
+      "keyTakeaways": [
+        "To what extent is a company responsible for what people do with its product?",
+        "Idealism without limits can end up working for the very thing it wanted to change.",
+        "Growth is not neutral. Someone always pays for the mess, and it is rarely the person who made it."
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "If you liked Targeted, this is the other side of the same story. It is personal, well narrated and at times hard to believe. It is her version of the events, so read it critically, but it made me question what we normalize when we admire the people building the future. I would absolutely recommend it, specially if you work in tech.",
+      "currentlyReading": false
+    },
+    {
+      "id": 159,
+      "title": "Saved by Science",
+      "author": "Mark J. Poznansky",
+      "category": "science",
+      "rating": 4,
+      "coverImage": "book-covers/2026/20 Saved by Science.jpg",
+      "coverEmoji": "🧬",
+      "coverGradient": "linear-gradient(135deg, #e8c53a 0%, #2f9e63 100%)",
+      "summary": "In this book the author explores synthetic biology and how redesigning living organisms could help us with some of our biggest problems: disease, food, and climate change. It is an optimistic view on science, written for people who are not scientists.",
+      "tags": [
+        "Science",
+        "Biology",
+        "Future"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Readers curious about biotechnology and the future of health, food and climate",
+      "keyTakeaways": [
+        "We went from reading life to writing it. What do we do with that responsibility?",
+        "Microbes can be tiny factories. The same tool can help in medicine, food and the environment.",
+        "The science moves faster than the conversation about its ethics."
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "It reminds me of Hacking Darwin, but with a more hopeful tone. It takes a complex topic and makes it accessible without needing a biology degree. In general I would recommend it if you like science, and if you need a reminder that not everything about the future is bad news.",
+      "currentlyReading": false
+    },
+    {
+      "id": 160,
+      "title": "El Poder de Tu Palabra Hablada",
+      "author": "Louise L. Hay",
+      "category": "self-help",
+      "rating": 4,
+      "coverImage": "book-covers/2026/21 El Poder de Tu Palabra Hablada.jpg",
+      "coverEmoji": "🗣️",
+      "coverGradient": "linear-gradient(135deg, #5b5bd6 0%, #c2458f 100%)",
+      "summary": "In this short audiobook the author talks about the power our words have over our life. Through affirmations, she invites us to listen to the way we talk to ourselves and to change it, touching on forgiveness, health, prosperity and self love.",
+      "tags": [
+        "Self-Help",
+        "Affirmations",
+        "Spirituality"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Anyone who wants to be kinder in the way they talk to themselves",
+      "keyTakeaways": [
+        "The voice you hear the most is your own. What are you telling yourself?",
+        "Forgiving is something you do for you, not for the other person.",
+        "Changing your words is a small action, but it trains where you put your attention."
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "Even if you are a skeptic like me, there is something valuable here. I'm not sure to what extent words can change the world outside, but they definitely change the person who is saying them. It is very short and light, a good companion for a difficult morning.",
+      "currentlyReading": false
+    },
+    {
+      "id": 161,
+      "title": "The 33 Strategies of War",
+      "author": "Robert Greene",
+      "category": "business",
+      "rating": 4,
+      "coverImage": "book-covers/2026/22 The 33 Strategies of War.jpg",
+      "coverEmoji": "⚔️",
+      "coverGradient": "linear-gradient(135deg, #3f585c 0%, #c9302c 100%)",
+      "summary": "In this book the author takes lessons from military history and applies them to everyday conflict: work, politics, relationships, and the war with oneself. It uses examples of generals, leaders and artists to explain how strategy works, both to attack and to defend.",
+      "tags": [
+        "Strategy",
+        "History",
+        "Power"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Readers interested in strategy, power dynamics and history",
+      "keyTakeaways": [
+        "The first war is against yourself: your impatience, your fears and your old formulas.",
+        "Not every battle is worth fighting. Choosing which ones to avoid is also strategy.",
+        "Knowing how manipulation works is the best way to defend yourself from it."
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "Greene is a great storyteller, and the historical examples are the best part of the book. I don't think life should be lived as a war, and some of the strategies are ethically questionable, but it is better to know them than to ignore them. It is long, so I would recommend reading it little by little.",
+      "currentlyReading": false
+    },
+    {
+      "id": 162,
+      "title": "The Almanack of Naval Ravikant",
+      "author": "Eric Jorgenson",
+      "category": "business",
+      "rating": 5,
+      "coverImage": "book-covers/2026/23 The Almanack of Naval Ravikant.jpg",
+      "coverEmoji": "⛵",
+      "coverGradient": "linear-gradient(135deg, #2b2b2b 0%, #b8b8b8 100%)",
+      "summary": "In this book the author collects the ideas that Naval Ravikant has shared through the years in tweets, interviews and podcasts. It talks about how to build wealth without depending on luck, and about happiness as a skill you can learn.",
+      "tags": [
+        "Wealth",
+        "Happiness",
+        "Philosophy"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Founders, curious people, and anyone questioning what they are working for",
+      "keyTakeaways": [
+        "Look for the knowledge that feels like play to you, but looks like work to others.",
+        "Wealth is not the same as money or status. What do you want it for?",
+        "Happiness is a skill, and like any skill it takes practice."
+      ],
+      "favoriteQuote": "Desire is a contract you make with yourself to be unhappy until you get what you want.",
+      "personalNotes": "It is a mix of Buddhism and capitalism, and somehow it works. You can open it on any page and find something to think about for the rest of the day. The part about money is good, but the part about happiness is the one I would go back to. I would absolutely recommend it.",
+      "currentlyReading": false
+    },
+    {
+      "id": 163,
+      "title": "El Hacedor",
+      "author": "Jorge Luis Borges",
+      "category": "fiction",
+      "rating": 5,
+      "coverImage": "book-covers/2026/24 El Hacedor.jpg",
+      "coverEmoji": "♟️",
+      "coverGradient": "linear-gradient(135deg, #4fa8cc 0%, #f2f2ee 100%)",
+      "summary": "In this collection of short prose and poems the author plays with his favorite obsessions: mirrors, dreams, tigers, blindness, memory and identity. The texts are brief, but each one opens a different door.",
+      "tags": [
+        "Fiction",
+        "Poetry",
+        "Latin Literature"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Readers who enjoy poetry, philosophy, and books that ask to be read twice",
+      "keyTakeaways": [
+        "Who is the one living, and who is the one telling the story?",
+        "A map as big as the territory is useless. To understand something we have to leave things out.",
+        "Everything we create ends up drawing our own face."
+      ],
+      "favoriteQuote": "No sé cuál de los dos escribe esta página.",
+      "personalNotes": "It is not a light reading, even if it is a short one. There are texts of a single page that need more time than an entire novel. Borges y yo makes me think about the versions of ourselves we build for others, and to what extent they end up being more real than us. I would absolutely recommend it, slowly.",
+      "currentlyReading": false
+    },
+    {
+      "id": 164,
+      "title": "El Don Supremo",
+      "author": "Henry Drummond, Paulo Coelho",
+      "category": "philosophy",
+      "rating": 5,
+      "coverImage": "book-covers/2026/25 El Don Supremo.jpg",
+      "coverEmoji": "🕯️",
+      "coverGradient": "linear-gradient(135deg, #22384a 0%, #d9b98a 100%)",
+      "summary": "In this little book Paulo Coelho freely adapts a famous sermon by Henry Drummond about the letter of Saint Paul to the Corinthians. The question is simple: what is the most important thing in life? The answer is love, and the book goes through each one of its ingredients.",
+      "tags": [
+        "Love",
+        "Spirituality",
+        "Philosophy"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Anyone who wants to reflect on love, no matter what they believe in",
+      "keyTakeaways": [
+        "Love is made out of small everyday things: patience, kindness, generosity, humility.",
+        "Without love, even faith and knowledge are empty.",
+        "Love is a practice. You learn how to love by loving."
+      ],
+      "favoriteQuote": "You will find as you look back upon your life that the moments that stand out, the moments when you have really lived, are the moments when you have done things in a spirit of love.",
+      "personalNotes": "Paulo Coelho is one of my favorite authors, and here he steps aside to let someone else speak. It goes really well with El Arte de Amar: one gets there through psychology, the other one through faith, and they both end up saying that love is something you do. It is short, beautiful, and you don't need to be religious to enjoy it.",
+      "currentlyReading": false
+    },
+    {
+      "id": 165,
+      "title": "Si Nos Enseñaran a Amar",
+      "author": "Luciana Beccassino",
+      "category": "philosophy",
+      "rating": 4,
+      "coverImage": "book-covers/2026/26 Si Nos Ensenaran a Amar.jpg",
+      "coverEmoji": "🏛️",
+      "coverGradient": "linear-gradient(135deg, #d4566a 0%, #3b3f8f 100%)",
+      "summary": "In this book the author takes the teachings of the Stoics (Seneca, Epictetus and Marcus Aurelius) and applies them to love and heartbreak. It is an invitation to love with wisdom, temperance, justice and courage, and to suffer a little less in the process.",
+      "tags": [
+        "Philosophy",
+        "Stoicism",
+        "Love"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Anyone in love, out of love, or somewhere in between",
+      "keyTakeaways": [
+        "We suffer for what happened, but also for the story we tell ourselves about it.",
+        "You can't control if someone stays. You can control how you love while they are here.",
+        "If no one taught us how to love, to what extent are we just repeating what we saw?"
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "We learn math, history and geography, but nobody teaches us how to love, or how to let go. I like that it brings Stoicism down to earth, to the message you shouldn't send at 2 am. It is easy to read, relatable, and narrated by the author. I would recommend it specially if you are going through a breakup.",
+      "currentlyReading": false
+    },
+    {
+      "id": 166,
+      "title": "The Invisible Coup",
+      "author": "Peter Schweizer",
+      "category": "history",
+      "rating": 4,
+      "coverImage": "book-covers/2026/27 The Invisible Coup.jpg",
+      "coverEmoji": "🗽",
+      "coverGradient": "linear-gradient(135deg, #b3202a 0%, #1c1c1c 100%)",
+      "summary": "In this book the author argues that migration to the United States has been used as a political weapon by American elites and foreign governments, Mexico included. It is a controversial thesis, written from a clear political position.",
+      "tags": [
+        "Politics",
+        "Immigration",
+        "United States"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Readers who want to understand the arguments behind the immigration debate in the United States, with a critical eye",
+      "keyTakeaways": [
+        "Migration is also a story about power. Who benefits from the way it is told?",
+        "A long list of sources is not the same as a proven conclusion.",
+        "Behind every number there are people, and it is easy to forget them when they become an argument."
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "As a Mexican this is an uncomfortable read, and that is part of why it is worth it. It is not a neutral book. To what extent is it showing evidence, and to what extent is it a story looking for someone to blame? I believe we need to read the ideas that are shaping the conversation about us, specially the ones that make us uncomfortable. Read it with a critical eye, and next to other sources.",
+      "currentlyReading": false
+    },
+    {
+      "id": 167,
+      "title": "25 Últimos Veranos",
+      "author": "Stephan Schäfer",
+      "category": "fiction",
+      "rating": 5,
+      "coverImage": "book-covers/2026/28 25 Ultimos Veranos.jpg",
+      "coverEmoji": "🌻",
+      "coverGradient": "linear-gradient(135deg, #6b8f3a 0%, #d9c36a 100%)",
+      "summary": "In this short novel a successful man who can't stop working meets Karl, a potato farmer who lives at his own pace. They share a day, breakfast, a walk, a conversation, and a question that changes everything: how many summers do you have left, and what do you want to do with them?",
+      "tags": [
+        "Fiction",
+        "Life",
+        "Time"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Anyone who keeps saying later, and people as intense as me",
+      "keyTakeaways": [
+        "If you could count the summers you have left, would you spend this one in the same way?",
+        "Being busy is not the same as being alive.",
+        "The things we leave for later are usually the ones that matter the most."
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "It reminds me of Momo, but for grown ups who forgot how to rest. It is simple, warm and very quick to read. It doesn't discover anything new, but it says it at the right moment. If you have ever suffered burnout, make this one a priority, and then go outside.",
+      "currentlyReading": false
+    },
+    {
+      "id": 168,
+      "title": "El Tren de la Medianoche",
+      "author": "Matt Haig",
+      "category": "fiction",
+      "rating": 5,
+      "coverImage": "book-covers/2026/29 El Tren de la Medianoche.jpg",
+      "coverEmoji": "🚂",
+      "coverGradient": "linear-gradient(135deg, #1b1f4b 0%, #f0b429 100%)",
+      "summary": "In this novel, set in the world of The Midnight Library, Wilbur dies at 81 and gets on a train that travels through the moments of his own life. He goes back to Maggie, the love of his life, and to the decisions that took him away from her.",
+      "tags": [
+        "Fiction",
+        "Love",
+        "Time"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Readers who loved The Midnight Library, and anyone who thinks a lot about the past",
+      "keyTakeaways": [
+        "If you could go back to a moment, would you change it or would you just look at it more carefully?",
+        "Success can be a very elegant way of being alone.",
+        "We understand which days were important when they have already passed."
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "The Midnight Library asks about the lives we didn't live. This one asks about the life we did live, and if we were really there. I like how Matt Haig uses simple stories to talk about regret, love and death without making it heavy. I would absolutely recommend it, and then I would recommend calling someone.",
+      "currentlyReading": false
+    },
+    {
+      "id": 169,
+      "title": "Hacking",
+      "author": "Hans Weber",
+      "category": "technology",
+      "rating": 4,
+      "coverImage": "book-covers/2026/30 Hacking.jpg",
+      "coverEmoji": "💻",
+      "coverGradient": "linear-gradient(135deg, #0d0d0d 0%, #d8b23a 100%)",
+      "summary": "In this short book the author gives a general introduction to hacking: the types of hackers, the steps of an attack, networking, scripting, common tools, and how to protect yourself.",
+      "tags": [
+        "Technology",
+        "Cybersecurity",
+        "Hacking"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Beginners who are curious about cybersecurity",
+      "keyTakeaways": [
+        "To defend a system you have to learn to think like the person who wants to break it.",
+        "The tool is the same. The intention, and the permission, make the difference.",
+        "Most attacks look for the easiest door, and many times that door is us."
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "It is a very light introduction. If you already have some basic knowledge I would look for more robust books, but if you don't know where to start it gives you the vocabulary and the general map. It goes well with Social Engineering, because at the end the weakest part of any system tends to be human.",
+      "currentlyReading": false
+    },
+    {
+      "id": 170,
+      "title": "Selfless: The Social Creation of \"You\"",
+      "author": "Brian Lowery",
+      "category": "psychology",
+      "rating": 5,
+      "coverImage": "book-covers/2026/31 Selfless.jpg",
+      "coverEmoji": "🪞",
+      "coverGradient": "linear-gradient(135deg, #f4d83a 0%, #2a5fa8 100%)",
+      "summary": "In this book the author argues that there is no real you hidden somewhere inside. The self is a social creation, something we build with others through our relationships and communities. He uses research, personal stories and pop culture to question identity, freedom and even death.",
+      "tags": [
+        "Psychology",
+        "Identity",
+        "Society"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Readers interested in psychology, identity and the question of who we are",
+      "keyTakeaways": [
+        "Who would you be if nobody had ever looked at you?",
+        "Our relationships give us freedom and limits at the same time. We can't have one without the other.",
+        "If others create us, we are also creating others. That is a big responsibility."
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "We spend a lot of time trying to find ourselves, and this book tells you that maybe there is nobody there to find, at least not alone. I'm not sure I fully agree, but I love the question. It is an interesting conversation with The Courage To Be Disliked: one tells you to separate your tasks from others, the other one asks if there is a you without them. Definitely recommend it.",
+      "currentlyReading": false
+    },
+    {
+      "id": 171,
+      "title": "The Art Thief",
+      "author": "Michael Finkel",
+      "category": "biography",
+      "rating": 5,
+      "coverImage": "book-covers/2026/32 The Art Thief.jpg",
+      "coverEmoji": "🖼️",
+      "coverGradient": "linear-gradient(135deg, #8a7f6a 0%, #c22f2f 100%)",
+      "summary": "In this book the author tells the true story of Stéphane Breitwieser, a man who stole hundreds of pieces from museums and churches across Europe. He didn't sell them. He kept them in the attic where he lived with his girlfriend, just to be surrounded by beauty.",
+      "tags": [
+        "True Crime",
+        "Art",
+        "Obsession"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Readers who like art, true crime and complicated characters",
+      "keyTakeaways": [
+        "What is the difference between loving something and needing to own it?",
+        "Obsession and passion look the same from the inside.",
+        "Beauty that no one else can see stops being art and becomes a secret."
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "It reads like a novel, and you have to remind yourself that it really happened. The most uncomfortable part is that at some point you start to understand him. To what extent can love justify what we do for it? It is short, very well written, and impossible to put down. I would absolutely recommend it.",
+      "currentlyReading": false
+    },
+    {
+      "id": 172,
+      "title": "Greenlights",
+      "author": "Matthew McConaughey",
+      "category": "biography",
+      "rating": 5,
+      "coverImage": "book-covers/2026/33 Greenlights.jpg",
+      "coverEmoji": "🟢",
+      "coverGradient": "linear-gradient(135deg, #2f7d4f 0%, #d8d2c4 100%)",
+      "summary": "In this memoir the author goes through more than 35 years of diaries to share stories, poems and lessons from his life. The main idea is that life is full of red, yellow and green lights, and that many red ones end up turning green with time.",
+      "tags": [
+        "Memoir",
+        "Life",
+        "Philosophy"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Anyone who enjoys a good story told by a good storyteller",
+      "keyTakeaways": [
+        "A red light can be a green light that needs time.",
+        "Writing your life down is a way of paying attention to it.",
+        "You can't choose everything that happens to you, but you can choose how you dance with it."
+      ],
+      "favoriteQuote": "Persist, pivot, or concede. It's up to us, our choice every time.",
+      "personalNotes": "I would recommend listening to it, his voice is half of the book. It is funny, a little chaotic, and way more philosophical than I would expect. Not all of the lessons are for everyone, but it leaves you with the urge to start a diary and go on a road trip.",
+      "currentlyReading": false
+    },
+    {
+      "id": 173,
+      "title": "Your Mom's Gonna Love Me",
+      "author": "Matt Rife",
+      "category": "biography",
+      "rating": 4,
+      "coverImage": "book-covers/2026/34 Your Moms Gonna Love Me.jpg",
+      "coverEmoji": "🎤",
+      "coverGradient": "linear-gradient(135deg, #c8374a 0%, #1e1e1e 100%)",
+      "summary": "In this memoir the comedian Matt Rife tells his story from a small town in Ohio to selling out shows. Behind the jokes he talks about a complicated childhood, rejection, and the grandfather who believed in him from the beginning.",
+      "tags": [
+        "Memoir",
+        "Comedy",
+        "Family"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Readers who like stand up comedy and stories of people who didn't give up",
+      "keyTakeaways": [
+        "Overnight success usually takes many years that nobody saw.",
+        "Sometimes one person believing in you is enough.",
+        "Humor can be a way of hiding the pain, but also a way of telling it."
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "I expected jokes, and there are plenty, but the story with his grandfather is the heart of the book. The humor is not for everyone. It is a light read, and a good reminder that behind someone's lucky moment there are many years of showing up.",
+      "currentlyReading": false
+    },
+    {
+      "id": 174,
+      "title": "Lucky Man",
+      "author": "Michael J. Fox",
+      "category": "biography",
+      "rating": 5,
+      "coverImage": "book-covers/2026/35 Lucky Man.jpg",
+      "coverEmoji": "🍀",
+      "coverGradient": "linear-gradient(135deg, #23395d 0%, #a9bfdc 100%)",
+      "summary": "In this memoir the author talks about his career, his family, and the Parkinson's diagnosis he received around the age of 30, at the top of his success. He tells how he hid it for years, and how accepting it changed the way he understands his life.",
+      "tags": [
+        "Memoir",
+        "Health",
+        "Resilience"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Anyone going through a difficult diagnosis, or looking for perspective",
+      "keyTakeaways": [
+        "Hiding what hurts takes more energy than the pain itself.",
+        "Accepting something is not the same as giving up on it.",
+        "What if the worst news of your life ends up being what teaches you how to live it?"
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "How can someone with Parkinson's call himself a lucky man? That is the question that holds the entire book, and the answer is honest, without drama and with a lot of humor. It is vulnerable without looking for pity. I would absolutely recommend it, specially on those days when it is hard to see what you do have.",
+      "currentlyReading": false
+    },
+    {
+      "id": 175,
+      "title": "A Little More Social",
+      "author": "Nicholas Epley",
+      "category": "psychology",
+      "rating": 5,
+      "coverImage": "book-covers/2026/36 A Little More Social.jpg",
+      "coverEmoji": "☕",
+      "coverGradient": "linear-gradient(135deg, #4b9cd3 0%, #6b3e26 100%)",
+      "summary": "In this book the author uses years of research to show that we constantly underestimate how good it feels to connect with others, and how open other people are to it. Small choices, like saying hello or giving a compliment, can change our happiness and our health.",
+      "tags": [
+        "Psychology",
+        "Connection",
+        "Happiness"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Introverts, extroverts, and anyone who looks at their phone in the elevator",
+      "keyTakeaways": [
+        "We avoid talking to strangers because we expect rejection, and we are usually wrong.",
+        "If you think something nice about someone, tell them.",
+        "A call creates more connection than a text."
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "We are more connected than ever, and yet it is so hard to say hi to the person next to us. What I like is that it doesn't ask you to become someone else, just to be a little more social. It is backed by science, easy to apply, and a good complement to The Anxious Generation. I would absolutely recommend it, and I dare you to try it today.",
+      "currentlyReading": false
+    },
+    {
+      "id": 176,
+      "title": "Falacias de la Justicia Social",
+      "author": "Thomas Sowell",
+      "category": "philosophy",
+      "rating": 4,
+      "coverImage": "book-covers/2026/37 Falacias de la Justicia Social.jpg",
+      "coverEmoji": "⚖️",
+      "coverGradient": "linear-gradient(135deg, #c0392b 0%, #2d2d2d 100%)",
+      "summary": "In this book the economist Thomas Sowell questions the assumptions behind many social justice policies. He argues that different results don't always come from discrimination, that people are not chess pieces to be moved around, and that good intentions should be measured by their consequences.",
+      "tags": [
+        "Politics",
+        "Economics",
+        "Society"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Readers who want to test their own ideas about equality and public policy",
+      "keyTakeaways": [
+        "Equal opportunities don't necessarily create equal results. What do we do with that difference?",
+        "Knowledge is spread among millions of people. Nobody has all of it.",
+        "A policy should be judged by what it causes, not only by what it promises."
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "It is a good book to argue with. You don't have to agree with him to get something out of it, he forces you to look for better arguments. If you only read authors you agree with, to what extent are you really thinking? I would recommend it for that reason.",
+      "currentlyReading": false
+    },
+    {
+      "id": 177,
+      "title": "La Independencia de México",
+      "author": "José Manuel Villalpando",
+      "category": "history",
+      "rating": 4,
+      "coverImage": "book-covers/2026/38 La Independencia de Mexico.jpg",
+      "coverEmoji": "🔔",
+      "coverGradient": "linear-gradient(135deg, #b0176b 0%, #e9b44c 100%)",
+      "summary": "In this book the author narrates the Independence of Mexico from its origins to 1821. It is a brief and accessible account of the characters, the contradictions and the accidents that ended up creating a country.",
+      "tags": [
+        "History",
+        "Mexico",
+        "Independence"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Anyone who wants to remember, or finally understand, how Mexico became independent",
+      "keyTakeaways": [
+        "The people who started the Independence are not the same ones who finished it, and they didn't want the same thing.",
+        "The heroes had doubts, fights and mistakes. That makes them more interesting.",
+        "To what extent have we finished becoming independent?"
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "In school they teach us dates and statues. It is refreshing to hear it again as a story, with people who didn't know how it was going to end. It is short and easy to follow, a good starting point if you want to go back to our history. I would recommend it to any Mexican, not only in September.",
+      "currentlyReading": false
+    },
+    {
+      "id": 178,
+      "title": "Benito Juárez: El Hombre y el Símbolo",
+      "author": "Patricia Galeana",
+      "category": "history",
+      "rating": 5,
+      "coverImage": "book-covers/2026/39 Benito Juarez.jpg",
+      "coverEmoji": "📜",
+      "coverGradient": "linear-gradient(135deg, #2a2119 0%, #8c6a3f 100%)",
+      "summary": "In this book the historian Patricia Galeana goes through the life of Benito Juárez using his own words: speeches, manifestos and private letters. It shows the statesman who defended the Republic and the secular state, but also the husband, the father, and the way he became a symbol.",
+      "tags": [
+        "History",
+        "Mexico",
+        "Biography"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Readers interested in the history of Mexico and in the person behind the monument",
+      "keyTakeaways": [
+        "Before being a symbol he was a person, with a family, losses and fears.",
+        "Separating church and state was also a way of defending freedom of belief.",
+        "Every generation uses Juárez for something. What do we use him for?"
+      ],
+      "favoriteQuote": "Entre los individuos, como entre las naciones, el respeto al derecho ajeno es la paz.",
+      "personalNotes": "We all know the phrase, but few of us know the person who wrote it. What I enjoyed the most are the letters, because there you find the human being behind the name of every street. It makes you think about what we expect today from the people who govern us. I would absolutely recommend it.",
+      "currentlyReading": false
+    },
+    {
+      "id": 179,
+      "title": "Nos Están Matando",
+      "author": "Carolina Hernández Solis",
+      "category": "history",
+      "rating": 5,
+      "coverImage": "book-covers/2026/40 Nos Estan Matando.jpg",
+      "coverEmoji": "🏚️",
+      "coverGradient": "linear-gradient(135deg, #c98a8f 0%, #3a2f2f 100%)",
+      "summary": "In this journalistic investigation the author documents the forced displacement caused by drug violence in Mexico. Entire families, towns and neighborhoods have been left empty by fear, and she gives a voice to the people who had to leave everything behind.",
+      "tags": [
+        "Mexico",
+        "Journalism",
+        "Violence"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Every Mexican, and anyone who wants to understand the violence beyond the numbers",
+      "keyTakeaways": [
+        "We count the dead and the disappeared, but who counts the ones who had to leave?",
+        "Losing your home is also losing your language, your neighbors and your way of life.",
+        "Silence is part of the violence. Telling the story is a way of resisting."
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "It lasts less than an hour, and it weighs way more than that. It goes together with No me pudiste matar: one tells the violence against those who inform, the other one against those who never appear in the news. It hurts, and it should. What kind of country gets used to empty towns? I would absolutely recommend it.",
+      "currentlyReading": false
+    },
+    {
+      "id": 180,
+      "title": "Crónicas Mexicanas 3",
+      "author": "Rafael Pérez Gay, Enrique Serna, Luis Miguel Aguilar y otros",
+      "category": "history",
+      "rating": 4,
+      "coverImage": "book-covers/2026/41 Cronicas Mexicanas 3.jpg",
+      "coverEmoji": "🌮",
+      "coverGradient": "linear-gradient(135deg, #0f0f14 0%, #e0399a 100%)",
+      "summary": "This volume brings together nine contemporary Mexican chronicles by authors such as Rafael Pérez Gay, Enrique Serna, José Joaquín Blanco and Eliseo Alberto. Between journalism and literature, they show the contrasts of Mexico City: its bureaucracy, its streets, its artists and the people living on the margins.",
+      "tags": [
+        "Mexico",
+        "Chronicles",
+        "Journalism"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Readers who love Mexico City, or who love to hate it",
+      "keyTakeaways": [
+        "Everyday life is also history. It just needs someone paying attention.",
+        "A chronicle doesn't explain the city, it lets you walk through it.",
+        "In Mexico the absurd and the tragic tend to share the same table."
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "Only a Mexican could understand some of these stories, and even we have a hard time explaining them. As in any collection, some pieces stay with you more than others, but together they are a very honest portrait of who we are. It is short, and perfect to listen to while you are stuck in traffic, which is also very Mexican.",
+      "currentlyReading": false
+    },
+    {
+      "id": 181,
+      "title": "Get to the Point!",
+      "author": "Joel Schwartzberg",
+      "category": "business",
+      "rating": 4,
+      "coverImage": "book-covers/2026/42 Get to the Point.jpg",
+      "coverEmoji": "❗",
+      "coverGradient": "linear-gradient(135deg, #f07a28 0%, #111111 100%)",
+      "summary": "In this book the author explains why so many presentations, emails and meetings fail: they have a topic, but they don't have a point. It gives simple tools to find your point, make it stronger and defend it.",
+      "tags": [
+        "Communication",
+        "Business",
+        "Public Speaking"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Anyone who presents, sells, leads or sends emails that are too long",
+      "keyTakeaways": [
+        "A topic is not a point. If you can't argue against it, you don't have one yet.",
+        "Try to complete the sentence: I believe that...",
+        "Your job is not to say everything you know, it is to make sure they take one idea with them."
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "A book about being brief that is actually brief. It is practical, and you can use it in your next meeting. It goes well with Romancing the Room: one helps you connect with the audience, this one makes sure you have something to say. If you tend to go around in circles, this one is for you.",
+      "currentlyReading": false
+    },
+    {
+      "id": 182,
+      "title": "Valladolid 1809: Historia de una Conspiración",
+      "author": "Moisés Guzmán Pérez",
+      "category": "history",
+      "rating": 4,
+      "coverImage": "book-covers/2026/43 Valladolid 1809.jpg",
+      "coverEmoji": "🗝️",
+      "coverGradient": "linear-gradient(135deg, #8e2f2f 0%, #d9a58a 100%)",
+      "summary": "In this short audiobook the historian Moisés Guzmán Pérez tells the story of the conspiracy of Valladolid, today Morelia. In 1809, a year before the Grito de Dolores, a group of criollos was already meeting in secret to imagine a different way of governing New Spain.",
+      "tags": [
+        "History",
+        "Mexico",
+        "Independence"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Readers who like the stories that come before the famous story",
+      "keyTakeaways": [
+        "Before the Grito there were many whispers.",
+        "A failed conspiracy can still plant the idea that changes everything.",
+        "History remembers the ones who arrived, and tends to forget the ones who opened the way."
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "I like the stories that happen a moment before history changes. We grow up believing that everything started one morning in Dolores, but someone had already said it in a living room in Morelia. It is short, specific, and a great complement to La Independencia de México.",
+      "currentlyReading": false
+    },
+    {
+      "id": 183,
+      "title": "Sin Energía: Pequeña Guía para el Gran Descenso",
+      "author": "Antonio Turiel",
+      "category": "science",
+      "rating": 4,
+      "coverImage": "book-covers/2026/44 Sin Energia.jpg",
+      "coverEmoji": "🛢️",
+      "coverGradient": "linear-gradient(135deg, #6e6259 0%, #d63a1f 100%)",
+      "summary": "In this book the physicist Antonio Turiel explains why he believes that the decline in our consumption of energy and materials is inevitable. Oil, gas and minerals are finite, and he goes through the consequences this could have on the economy, food and everyday life.",
+      "tags": [
+        "Science",
+        "Energy",
+        "Society"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Readers interested in energy, climate and economics who don't mind uncomfortable conclusions",
+      "keyTakeaways": [
+        "Infinite growth on a finite planet is a contradiction we prefer not to talk about.",
+        "Renewable energy is necessary, but it doesn't mean we can keep consuming in the same way.",
+        "If we have to live with less, who decides what is enough?"
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "It is a small book with a big and heavy idea. I don't know if everything will happen the way he describes it, but I think we need to hear the arguments against our optimism about technology. It is interesting to read it the same year as Saved by Science, they could have a very good argument over dinner.",
+      "currentlyReading": false
+    },
+    {
+      "id": 184,
+      "title": "El Poder de las Palabras",
+      "author": "Simone Weil",
+      "category": "philosophy",
+      "rating": 5,
+      "coverImage": "book-covers/2026/45 El Poder de las Palabras.jpg",
+      "coverEmoji": "✒️",
+      "coverGradient": "linear-gradient(135deg, #d9a441 0%, #2a1a14 100%)",
+      "summary": "In this essay the author reflects on how empty words, written with capital letters, can take us to war. The Greeks and the Trojans at least had Helen. We kill each other for abstract concepts that nobody is able to define.",
+      "tags": [
+        "Philosophy",
+        "Politics",
+        "Language"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Anyone who reads the news, argues about politics, or writes on the internet",
+      "keyTakeaways": [
+        "Before defending a word, ask what it means.",
+        "The emptier the concept, the easier it is to fight for it.",
+        "Defining things clearly can be an act of peace."
+      ],
+      "favoriteQuote": "Las palabras con contenido y con sentido no son mortíferas.",
+      "personalNotes": "It was written before the Second World War, and it feels like it was written this morning. How many of the discussions we have today would disappear if we first agreed on what the words mean? It is very short, but it is not light. I would absolutely recommend it, specially in times where everyone is shouting.",
+      "currentlyReading": false
+    },
+    {
+      "id": 185,
+      "title": "La Agonía del Eros",
+      "author": "Byung-Chul Han",
+      "category": "philosophy",
+      "rating": 5,
+      "coverImage": "book-covers/2026/46 La Agonia del Eros.jpg",
+      "coverEmoji": "🥀",
+      "coverGradient": "linear-gradient(135deg, #7b2d3b 0%, #e8c9a0 100%)",
+      "summary": "In this essay the author argues that love is in crisis, and that having too many options is only part of the problem. We are losing the Other. In a society obsessed with performance, consumption and showing everything, desire ends up turning into narcissism.",
+      "tags": [
+        "Philosophy",
+        "Love",
+        "Society"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Readers who have wondered why it is so hard to love in the times of the apps",
+      "keyTakeaways": [
+        "To love someone you need them to be different from you. A mirror is not enough.",
+        "When everything is on display, what is left for desire?",
+        "Love has a part of risk and of losing control. To what extent are we still willing to go there?"
+      ],
+      "favoriteQuote": "",
+      "personalNotes": "Byung-Chul Han always leaves me with the feeling that he is describing something I had already felt but couldn't name. He is dense, and sometimes too pessimistic, but he is right in making us uncomfortable. It is a good conversation with Kundera and El Arte de Amar. It is short, but I would recommend reading it slowly, and with your phone away.",
+      "currentlyReading": false
+    },
+    {
+      "id": 186,
+      "title": "On the Duty of Civil Disobedience",
+      "author": "Henry David Thoreau",
+      "category": "philosophy",
+      "rating": 5,
+      "coverImage": "book-covers/2026/47 On the Duty of Civil Disobedience.jpg",
+      "coverEmoji": "🕊️",
+      "coverGradient": "linear-gradient(135deg, #2b1b3d 0%, #e8a87c 100%)",
+      "summary": "In this book, Henry David Thoreau advocates for individual resistance to government policies that contradict moral values, emphasizing the primacy of personal conscience over legal mandates in the face of social injustices such as slavery and war. Specially relevant today with our current political situation.",
+      "tags": [
+        "Philosophy",
+        "Politics",
+        "Ethics"
+      ],
+      "yearRead": 2026,
+      "recommendedFor": "Those questioning the integrity of 19th-century American governance but also the timeless insights into personal responsibility in the face of moral crises, urging us to live lives of deliberate, conscientious dissent. I would absolutely recommend this book, specifically during a political year.",
+      "keyTakeaways": [
+        "Personal morality should supersede legal obligations, especially under unjust governance. True satisfaction comes from actions aligned with one's values rather than the pursuit of financial gain",
+        "Democratic systems are flawed when they legitimize injustices such as slavery and aggressive wars. Practical noncompliance is an effective method to challenge and potentially dismantle corrupt systems",
+        "True social change cannot be achieved solely through political engagement; core principles must remain non-politicized",
+        "A life of simplicity and self-reliance frees individuals from societal constraints and superficial needs",
+        "Individuals must seek moral independence to reject societal norms and laws conflicting with personal justice"
+      ],
+      "favoriteQuote": "Under a government which imprisons any unjustly, the true place for a just man is also a prison.",
+      "personalNotes": "I had already read this book in 2024 (Desobediencia Civil). The book is not the same. I am not the same. The country is not the same. Thoreau compels us to reflect on the relationship between law and morality, challenging us to prioritize ethical principles in civic life.",
+      "currentlyReading": false
     }
   ]
 }
