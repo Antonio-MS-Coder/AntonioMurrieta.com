@@ -388,6 +388,21 @@
         .experiment-btn.main:hover { background: #0A6B6D; }
         .experiment-btn:disabled { opacity: 0.4; cursor: default; border-color: rgba(232, 228, 221, 0.24); background: transparent; }
 
+        .two-way { display: flex; flex: none; border: 1px solid rgba(232, 228, 221, 0.24); border-radius: 100px; padding: 3px; }
+        .two-way button {
+            min-height: 34px;
+            padding: 4px 16px;
+            border: 0;
+            border-radius: 100px;
+            background: transparent;
+            color: var(--paper);
+            font-family: var(--sans);
+            font-size: 13.5px;
+            cursor: pointer;
+        }
+        .two-way button[aria-pressed="true"] { background: #E8E4DD; color: #16110B; }
+        .two-way button:disabled { opacity: 0.4; cursor: default; }
+
         /* The stage: an open piece takes the whole screen */
         .experiment-modal {
             position: fixed;
@@ -579,6 +594,7 @@
             .experiment-controls > *,
             .gol-presets > * { flex: none; }
             .experiment-controls > .experiment-btn { order: -1; }
+            .experiment-controls > .two-way { order: -2; }
         }
     </style>
 </head>
@@ -613,39 +629,15 @@
 
         <!-- Gallery Walls -->
         <div class="walls">
-            <div class="experiment wall-full reveal" data-experiment="papel" role="button" tabindex="0">
-                <div class="experiment-preview"><canvas id="previewPapel" width="280" height="160"></canvas></div>
-                <h3 class="experiment-title">Papel Picado</h3>
+            <div class="experiment wall-full reveal" data-experiment="instrument" role="button" tabindex="0">
+                <div class="experiment-preview"><canvas id="previewInstrument" width="280" height="160"></canvas></div>
+                <h3 class="experiment-title">Invisible Instrument</h3>
                 <div class="plaque">
-                    <p class="plaque-id">No. 11 <span class="accent">&mdash;</span> 2026</p>
-                    <p class="plaque-medium">Folded tissue &middot; Scissors</p>
-                    <p class="plaque-note">You don't know what you made until you open it.</p>
+                    <p class="plaque-id">No. 01 <span class="accent">&mdash;</span> 2025</p>
+                    <p class="plaque-medium">Theremin &middot; Web Audio</p>
+                    <p class="plaque-note">Move to play. No instrument, no training, no excuses.</p>
                 </div>
-                <span class="experiment-cta">Cut</span>
-            </div>
-
-            <div class="wall-pair">
-                <div class="experiment reveal" data-experiment="instrument" role="button" tabindex="0">
-                    <div class="experiment-preview"><canvas id="previewInstrument" width="280" height="160"></canvas></div>
-                    <h3 class="experiment-title">Invisible Instrument</h3>
-                    <div class="plaque">
-                        <p class="plaque-id">No. 01 <span class="accent">&mdash;</span> 2025</p>
-                        <p class="plaque-medium">Theremin &middot; Web Audio</p>
-                        <p class="plaque-note">Move to play. No instrument, no training, no excuses.</p>
-                    </div>
-                    <span class="experiment-cta">Play</span>
-                </div>
-
-                <div class="experiment reveal" data-experiment="organillo" role="button" tabindex="0">
-                    <div class="experiment-preview"><canvas id="previewOrganillo" width="280" height="160"></canvas></div>
-                    <h3 class="experiment-title">El Organillo</h3>
-                    <div class="plaque">
-                        <p class="plaque-id">No. 12 <span class="accent">&mdash;</span> 2026</p>
-                        <p class="plaque-medium">Street organ &middot; Punched paper</p>
-                        <p class="plaque-note">Out of tune on purpose. Ask anyone in the Centro.</p>
-                    </div>
-                    <span class="experiment-cta">Play</span>
-                </div>
+                <span class="experiment-cta">Play</span>
             </div>
 
             <div class="wall-pair">
@@ -740,6 +732,30 @@
                     <p class="plaque-note">Hold the clay while it spins. Nobody's vase comes out the same.</p>
                 </div>
                 <span class="experiment-cta">Touch</span>
+            </div>
+
+            <div class="wall-pair">
+                <div class="experiment reveal" data-experiment="papel" role="button" tabindex="0">
+                    <div class="experiment-preview"><canvas id="previewPapel" width="280" height="160"></canvas></div>
+                    <h3 class="experiment-title">Papel Picado</h3>
+                    <div class="plaque">
+                        <p class="plaque-id">No. 11 <span class="accent">&mdash;</span> 2026</p>
+                        <p class="plaque-medium">Folded tissue &middot; Scissors</p>
+                        <p class="plaque-note">You don't know what you made until you open it.</p>
+                    </div>
+                    <span class="experiment-cta">Cut</span>
+                </div>
+
+                <div class="experiment reveal" data-experiment="organillo" role="button" tabindex="0">
+                    <div class="experiment-preview"><canvas id="previewOrganillo" width="280" height="160"></canvas></div>
+                    <h3 class="experiment-title">El Organillo</h3>
+                    <div class="plaque">
+                        <p class="plaque-id">No. 12 <span class="accent">&mdash;</span> 2026</p>
+                        <p class="plaque-medium">Street organ &middot; Punched paper</p>
+                        <p class="plaque-note">Out of tune on purpose. Ask anyone in the Centro.</p>
+                    </div>
+                    <span class="experiment-cta">Play</span>
+                </div>
             </div>
         </div>
 
@@ -1213,16 +1229,22 @@
             <div class="experiment-container">
                 <canvas class="experiment-canvas" id="papelCanvas"></canvas>
                 <div class="experiment-controls">
+                    <div class="two-way" role="group" aria-label="What your hand does">
+                        <button id="papelFoldTool" aria-pressed="true" onclick="if(papelSystem) papelSystem.tool('fold')">Fold</button>
+                        <button id="papelCutTool" aria-pressed="false" onclick="if(papelSystem) papelSystem.tool('cut')">Cut</button>
+                    </div>
                     <button class="experiment-btn main" id="papelOpen" onclick="if(papelSystem) papelSystem.toggle()">Open it</button>
                     <button class="experiment-btn" id="papelUndo" onclick="if(papelSystem) papelSystem.undo()">Undo</button>
                     <button class="experiment-btn" onclick="if(papelSystem) papelSystem.fresh()">New sheet</button>
                     <button class="experiment-btn" onclick="if(papelSystem) papelSystem.save()">Save picture</button>
                     <div class="param-control">
-                        <label for="papelFolds">Folded</label>
+                        <label for="papelFolds">Fold it for me</label>
                         <select id="papelFolds">
-                            <option value="0">In two</option>
-                            <option value="1">In four</option>
-                            <option value="2">In eight</option>
+                            <option value="">By hand</option>
+                            <option value="2">In two</option>
+                            <option value="4">In four</option>
+                            <option value="8">In eight</option>
+                            <option value="star">Like a star</option>
                         </select>
                     </div>
                     <div class="param-control">
@@ -1981,9 +2003,9 @@
         }
 
         // The pieces, in the order they hang
-        var experimentOrder = ['papel', 'instrument', 'organillo', 'typography', 'gravity', 'automata', 'waves', 'fireflies', 'pendulum', 'lamp', 'torno'];
+        var experimentOrder = ['instrument', 'typography', 'gravity', 'automata', 'waves', 'fireflies', 'pendulum', 'lamp', 'torno', 'papel', 'organillo'];
         var stageHints = {
-            papel: 'Cut a shape out of the folded paper',
+            papel: 'Grab an edge and fold it over',
             organillo: 'Turn the crank',
             instrument: 'Press and move to play',
             typography: 'Tap the word to scatter it',
@@ -2418,16 +2440,29 @@
         }
 
         // ===========================================================
-        // PAPEL PICADO — fold, cut, open
-        // Units: the open sheet is 1 wide and 1.3 tall.
+        // PAPEL PICADO — fold it any way you like, cut, open
+        // Units: the open sheet is 1 wide and 1.3 tall. A design is the list of
+        // things done to it: { fold: [from, to] } or { cut: [points] }.
+        // Folded paper is a pile of layers; each knows its part of the sheet
+        // (poly) and where that part lies on the table (m).
         // ===========================================================
         var papelSystem = null;
-        var papelState = { folds: 1, color: 0, cuts: [], open: false, last: null };
+        var papelState = { ops: [], color: 0, open: false, last: null, tool: 'fold' };
         var PAPEL = {
             h: 1.3,
             hem: 0.045,
-            folds: [[2, 1], [2, 2], [2, 4]],
-            colors: ['#3A9C95', '#DC8A2C', '#C03A6E', '#EFE9DD']
+            maxFolds: 6,
+            maxLayers: 48,
+            maxCuts: 80,
+            colors: ['#3A9C95', '#DC8A2C', '#C03A6E', '#EFE9DD'],
+            // each fold carries the first point onto the second
+            presets: {
+                2: [[[1, 0.65], [0, 0.65]]],
+                4: [[[1, 0.65], [0, 0.65]], [[0.25, 1.3], [0.25, 0]]],
+                8: [[[1, 0.65], [0, 0.65]], [[0.25, 1.3], [0.25, 0]], [[0.25, 0.65], [0.25, 0]]],
+                star: [[[1, 0.65], [0, 0.65]], [[0.25, 1.3], [0.25, 0]], [[0.5, 0], [-0.15, 0.65]],
+                    [[0.5 - 0.5 * Math.SQRT1_2, 0.65 - 0.5 * Math.SQRT1_2], [0, 0.65]]]
+            }
         };
 
         function papelCanvas(w, h) {
@@ -2443,21 +2478,127 @@
             ctx.closePath();
         }
 
-        // The folded paper, cuts already out
-        function papelPanel(state, k) {
-            var f = PAPEL.folds[state.folds];
-            var c = papelCanvas(k / f[0], k * PAPEL.h / f[1]);
-            var x = c.getContext('2d');
+        // --- a little geometry; matrices are ordered like canvas transforms ---
+        function matMul(A, B) {
+            return [
+                A[0] * B[0] + A[2] * B[1], A[1] * B[0] + A[3] * B[1],
+                A[0] * B[2] + A[2] * B[3], A[1] * B[2] + A[3] * B[3],
+                A[0] * B[4] + A[2] * B[5] + A[4], A[1] * B[4] + A[3] * B[5] + A[5]
+            ];
+        }
+        function matInv(m) {
+            var d = m[0] * m[3] - m[1] * m[2];
+            return [m[3] / d, -m[1] / d, -m[2] / d, m[0] / d, (m[2] * m[5] - m[3] * m[4]) / d, (m[1] * m[4] - m[0] * m[5]) / d];
+        }
+        function matAt(m, p) { return [m[0] * p[0] + m[2] * p[1] + m[4], m[1] * p[0] + m[3] * p[1] + m[5]]; }
+
+        function polyArea(poly) {
+            for (var i = 0, a = 0; i < poly.length; i++) {
+                var p = poly[i], q = poly[(i + 1) % poly.length];
+                a += p[0] * q[1] - q[0] * p[1];
+            }
+            return Math.abs(a) / 2;
+        }
+
+        function polyBox(polys) {
+            var b = [Infinity, Infinity, -Infinity, -Infinity];
+            polys.forEach(function(poly) {
+                poly.forEach(function(p) {
+                    b[0] = Math.min(b[0], p[0]); b[1] = Math.min(b[1], p[1]);
+                    b[2] = Math.max(b[2], p[0]); b[3] = Math.max(b[3], p[1]);
+                });
+            });
+            return { x: b[0], y: b[1], w: b[2] - b[0], h: b[3] - b[1] };
+        }
+
+        function papelLying(layer) { return layer.poly.map(function(p) { return matAt(layer.m, p); }); }
+
+        function papelFlat() { return [{ poly: [[0, 0], [1, 0], [1, PAPEL.h], [0, PAPEL.h]], m: [1, 0, 0, 1, 0, 0] }]; }
+
+        // Bend a pile along the line halfway between two points. turn goes from
+        // 1 (still flat) to -1 (folded over); the side of the first point moves.
+        function papelBend(layers, fold, turn, creases) {
+            var g = fold[0], d = fold[1], len = Math.hypot(g[0] - d[0], g[1] - d[1]);
+            var nx = (g[0] - d[0]) / len, ny = (g[1] - d[1]) / len;
+            var at = (g[0] + d[0]) / 2 * nx + (g[1] + d[1]) / 2 * ny, k = turn - 1;
+            var B = [1 + k * nx * nx, k * nx * ny, k * nx * ny, 1 + k * ny * ny, -k * at * nx, -k * at * ny];
+            var stay = [], move = [];
+            layers.forEach(function(layer) {
+                var side = layer.poly.map(function(p) { var q = matAt(layer.m, p); return q[0] * nx + q[1] * ny - at; });
+                var a = [], b = [], line = [];
+                layer.poly.forEach(function(p, i) {
+                    var j = (i + 1) % layer.poly.length, q = layer.poly[j], s = side[i], t = side[j];
+                    (s <= 0 ? a : b).push(p);
+                    if ((s <= 0) !== (t <= 0)) {
+                        var u = s / (s - t), x = [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
+                        a.push(x);
+                        b.push(x);
+                        line.push(x);
+                    }
+                });
+                if (a.length > 2 && polyArea(a) > 1e-6) stay.push({ poly: a, m: layer.m });
+                if (b.length > 2 && polyArea(b) > 1e-6) move.push({ poly: b, m: matMul(B, layer.m), moved: true });
+                if (creases && line.length === 2 && a.length > 2 && b.length > 2) creases.push(line);
+            });
+            return { stay: stay, move: turn < 0 ? move.reverse() : move };
+        }
+
+        function papelFold(layers, fold, creases) {
+            var bent = papelBend(layers, fold, -1, creases);
+            return bent.stay.concat(bent.move).map(function(l) { return { poly: l.poly, m: l.m }; });
+        }
+
+        // Do it all again from a flat sheet
+        function papelReplay(ops, onCut, creases) {
+            return ops.reduce(function(layers, op) {
+                if (op.fold) return papelFold(layers, op.fold, creases);
+                if (onCut) onCut(layers, op.cut);
+                return layers;
+            }, papelFlat());
+        }
+
+        // One cut goes through every layer under the scissors
+        function papelCutInto(x, k, layers, cut) {
+            var hole = polyBox([cut]);
+            layers.forEach(function(layer) {
+                var b = polyBox([papelLying(layer)]);
+                if (hole.x > b.x + b.w || hole.x + hole.w < b.x || hole.y > b.y + b.h || hole.y + hole.h < b.y) return;
+                // a hair past the fold, so no thread of paper is left on it
+                var c = layer.poly.reduce(function(s, p) { return [s[0] + p[0] / layer.poly.length, s[1] + p[1] / layer.poly.length]; }, [0, 0]);
+                var inv = matInv(layer.m);
+                x.save();
+                papelTrace(x, layer.poly.map(function(p) {
+                    var r = Math.hypot(p[0] - c[0], p[1] - c[1]) || 1;
+                    return [p[0] + (p[0] - c[0]) / r * 1.6 / k, p[1] + (p[1] - c[1]) / r * 1.6 / k];
+                }), k);
+                x.clip();
+                x.globalCompositeOperation = 'destination-out';
+                x.transform(inv[0] * k, inv[1] * k, inv[2] * k, inv[3] * k, inv[4] * k, inv[5] * k);
+                papelTrace(x, cut, 1);
+                x.fillStyle = x.strokeStyle = '#000';
+                x.lineWidth = 0.004;
+                x.lineJoin = 'round';
+                x.fill();
+                x.stroke();
+                x.restore();
+            });
+        }
+
+        // A white sheet with its fringe
+        function papelBlank(width) {
+            var c = papelCanvas(width, width * PAPEL.h), x = c.getContext('2d');
             x.fillStyle = '#fff';
             x.fillRect(0, 0, c.width, c.height);
             x.globalCompositeOperation = 'destination-out';
-            x.lineWidth = 0.004 * k;
-            x.lineJoin = 'round';
-            state.cuts.forEach(function(cut) {
-                papelTrace(x, cut, k);
-                x.fill();
-                x.stroke();
-            });
+            var teeth = 22, tw = c.width / teeth, deep = c.width * 0.042;
+            x.beginPath();
+            for (var n = 0; n <= teeth; n++) {
+                x.moveTo((n - 0.5) * tw, c.height + 1);
+                x.lineTo(n * tw, c.height - deep);
+                x.lineTo((n + 0.5) * tw, c.height + 1);
+            }
+            x.fill();
+            x.globalCompositeOperation = 'source-over';
             return c;
         }
 
@@ -2488,43 +2629,33 @@
             return dropped;
         }
 
-        // The whole sheet, opened: one panel mirrored across every fold
-        function papelSheet(state, width) {
-            var f = PAPEL.folds[state.folds];
-            var panel = papelPanel(state, width), pw = panel.width, ph = panel.height;
-            var c = papelCanvas(pw * f[0], ph * f[1]), x = c.getContext('2d');
-            for (var i = 0; i < f[0]; i++) {
-                for (var j = 0; j < f[1]; j++) {
-                    x.setTransform(i % 2 ? -1 : 1, 0, 0, j % 2 ? -1 : 1, (i + i % 2) * pw, (j + j % 2) * ph);
-                    x.drawImage(panel, 0, 0);
-                }
-            }
-            x.setTransform(1, 0, 0, 1, 0, 0);
-            // the fringe
-            x.globalCompositeOperation = 'destination-out';
-            var teeth = 22, tw = c.width / teeth, deep = c.width * 0.042;
-            x.beginPath();
-            for (var n = 0; n <= teeth; n++) {
-                x.moveTo((n - 0.5) * tw, c.height + 1);
-                x.lineTo(n * tw, c.height - deep);
-                x.lineTo((n + 0.5) * tw, c.height + 1);
-            }
-            x.fill();
+        // The whole sheet, opened. Also remembers its creases and whatever fell off.
+        function papelSheet(ops, width) {
+            var c = papelBlank(width), x = c.getContext('2d'), creases = [], cuts = 0;
+            papelReplay(ops, function(layers, cut) { cuts++; papelCutInto(x, c.width, layers, cut); }, creases);
             // the hem that holds the string
-            x.globalCompositeOperation = 'source-over';
             x.fillStyle = '#fff';
             x.fillRect(0, 0, c.width, Math.round(c.width * PAPEL.hem));
-            if (state.cuts.length) {
+            c.creases = creases;
+            if (cuts) {
                 // look at a small copy first; most sheets have nothing loose
                 var small = papelCanvas(c.width / 2, c.height / 2);
                 small.getContext('2d', { willReadFrequently: true }).drawImage(c, 0, 0, small.width, small.height);
-                if (papelDropLoose(small)) papelDropLoose(c);
+                if (papelDropLoose(small)) {
+                    var fell = papelCanvas(c.width, c.height), f = fell.getContext('2d');
+                    f.drawImage(c, 0, 0);
+                    if (papelDropLoose(c)) {
+                        f.globalCompositeOperation = 'destination-out';
+                        f.drawImage(c, 0, 0);
+                        c.fell = fell;
+                    }
+                }
             }
             return c;
         }
 
-        // Colour a white cut-out; tissue shows its creases and is a little uneven
-        function papelTint(mask, color, dark, folds) {
+        // Colour a white cut-out; tissue is a little uneven and keeps its creases
+        function papelTint(mask, color, dark, creases) {
             var c = papelCanvas(mask.width, mask.height), x = c.getContext('2d');
             x.drawImage(mask, 0, 0);
             x.globalCompositeOperation = 'source-in';
@@ -2547,21 +2678,17 @@
                 x.fillStyle = facet;
                 x.fillRect(0, 0, c.width, c.height);
             }
-            if (folds) {
-                var line = Math.max(1, c.width / 420);
-                for (var i = 1; i < folds[0]; i++) {
-                    x.fillStyle = 'rgba(14, 11, 7, 0.16)';
-                    x.fillRect(c.width * i / folds[0], 0, line, c.height);
-                    x.fillStyle = 'rgba(255, 246, 227, 0.2)';
-                    x.fillRect(c.width * i / folds[0] - line, 0, line, c.height);
-                }
-                for (var j = 1; j < folds[1]; j++) {
-                    x.fillStyle = 'rgba(14, 11, 7, 0.16)';
-                    x.fillRect(0, c.height * j / folds[1], c.width, line);
-                    x.fillStyle = 'rgba(255, 246, 227, 0.2)';
-                    x.fillRect(0, c.height * j / folds[1] - line, c.width, line);
-                }
-            }
+            var line = Math.max(1, c.width / 420);
+            [['rgba(14, 11, 7, 0.17)', 0], ['rgba(255, 246, 227, 0.2)', -line]].forEach(function(ink) {
+                x.strokeStyle = ink[0];
+                x.lineWidth = line;
+                x.beginPath();
+                (creases || []).forEach(function(l) {
+                    x.moveTo(l[0][0] * c.width + ink[1], l[0][1] * c.width + ink[1]);
+                    x.lineTo(l[1][0] * c.width + ink[1], l[1][1] * c.width + ink[1]);
+                });
+                x.stroke();
+            });
             return c;
         }
 
@@ -2630,33 +2757,58 @@
             return cuts;
         }
 
-        // A design as a short string of letters, and back
+        // A design as a short string of letters, and back.
+        // First letter: 12 + colour. Then folds (A + 12 letters) and cuts (how many points + 3 letters each).
         function papelWrite(state) {
-            var out = LINK_CHARS[state.folds * 4 + state.color];
-            state.cuts.forEach(function(cut) {
-                out += LINK_CHARS[cut.length];
-                cut.forEach(function(p) {
-                    var v = Math.round((p[0] + 0.05) * 365) * 512 + Math.round((p[1] + 0.05) * 365);
-                    out += LINK_CHARS[v >> 12] + LINK_CHARS[(v >> 6) & 63] + LINK_CHARS[v & 63];
+            var out = LINK_CHARS[12 + state.color];
+            function put(v, letters) { while (letters--) out += LINK_CHARS[(v >> (6 * letters)) & 63]; }
+            var layers = papelFlat();
+            state.ops.forEach(function(op) {
+                if (op.fold) {
+                    out += LINK_CHARS[0];
+                    op.fold.forEach(function(p) { p.forEach(function(v) { put(Math.round((v + 4) / 9 * 262143), 3); }); });
+                    layers = papelFold(layers, op.fold);
+                    return;
+                }
+                var b = polyBox(layers.map(papelLying));
+                out += LINK_CHARS[op.cut.length];
+                op.cut.forEach(function(p) {
+                    var u = Math.round(((p[0] - b.x) / b.w + 0.05) / 1.1 * 511), v = Math.round(((p[1] - b.y) / b.h + 0.05) / 1.1 * 511);
+                    put(Math.max(0, Math.min(511, u)) * 512 + Math.max(0, Math.min(511, v)), 3);
                 });
             });
             return out;
         }
 
         function papelRead(text) {
-            var v = text.split('').map(function(ch) { return LINK_CHARS.indexOf(ch); });
-            if (v.length < 11 || v.length > 20000 || v.indexOf(-1) > -1 || v[0] > 11) return null;
-            var cuts = [], i = 1;
+            var v = text.split('').map(function(ch) { return LINK_CHARS.indexOf(ch); }), i = 1;
+            if (v.length < 11 || v.length > 20000 || v.indexOf(-1) > -1 || v[0] > 15) return null;
+            function get() { i += 3; return v[i - 3] * 4096 + v[i - 2] * 64 + v[i - 1]; }
+            var ops = [], cuts = 0, folds = 0, layers = papelFlat(), first = v[0] < 12;
+            // the first links could only fold in two, four or eight
+            if (first) ops = PAPEL.presets[[2, 4, 8][v[0] >> 2]].map(function(f) { return { fold: f }; });
             while (i < v.length) {
-                var n = v[i++], cut = [];
-                if (n < 3 || i + n * 3 > v.length || cuts.length >= 80) return null;
-                for (var k = 0; k < n; k++, i += 3) {
-                    var q = v[i] * 4096 + v[i + 1] * 64 + v[i + 2];
-                    cut.push([(q >> 9) / 365 - 0.05, (q & 511) / 365 - 0.05]);
+                var n = v[i++], cut = [], k;
+                if (n === 0 && !first) {
+                    if (i + 12 > v.length || ++folds > PAPEL.maxFolds) return null;
+                    var f = [];
+                    for (k = 0; k < 4; k++) f.push(get() / 262143 * 9 - 4);
+                    f = [[f[0], f[1]], [f[2], f[3]]];
+                    if (Math.hypot(f[0][0] - f[1][0], f[0][1] - f[1][1]) < 0.001) return null;
+                    layers = papelFold(layers, f);
+                    if (!layers.length || layers.length > PAPEL.maxLayers) return null;
+                    ops.push({ fold: f });
+                    continue;
                 }
-                cuts.push(cut);
+                if (n < 3 || i + n * 3 > v.length || ++cuts > PAPEL.maxCuts) return null;
+                var b = first ? null : polyBox(layers.map(papelLying));
+                for (k = 0; k < n; k++) {
+                    var q = get(), x = q >> 9, y = q & 511;
+                    cut.push(first ? [x / 365 - 0.05, y / 365 - 0.05] : [b.x + (x / 511 * 1.1 - 0.05) * b.w, b.y + (y / 511 * 1.1 - 0.05) * b.h]);
+                }
+                ops.push({ cut: cut });
             }
-            return { folds: v[0] >> 2, color: v[0] & 3, cuts: cuts };
+            return { color: v[0] & 3, ops: ops };
         }
 
         // Fewer points, same shape
@@ -2685,137 +2837,314 @@
             var state = papelState;
             var openBtn = document.getElementById('papelOpen');
             var undoBtn = document.getElementById('papelUndo');
-            var foldsBox = document.getElementById('papelFolds');
+            var foldBtn = document.getElementById('papelFoldTool');
+            var cutBtn = document.getElementById('papelCutTool');
+            var presetBox = document.getElementById('papelFolds');
             var colorBox = document.getElementById('papelColor');
 
             var gift = incoming && papelRead(incoming);
             incoming = null;
             if (gift) {
-                state.folds = gift.folds;
+                state.ops = gift.ops;
                 state.color = gift.color;
-                state.cuts = gift.cuts;
                 state.open = true;
+                state.last = null;
+                state.tool = 'cut';
             }
-            foldsBox.value = state.folds;
             colorBox.value = state.color;
+            presetBox.value = '';
 
-            var folds, pw, ph, box, hang;   // the folded paper on the table, the open sheet on the string
-            var panel, panelTop, panelUnder;
-            var sheets = null;              // the open sheet in each colour
-            var line = null;                // the cut being made
-            var scraps = [];
-            var fold = state.open && !gift ? 1 : 0;   // 0 folded, 1 open
-            var target = state.open ? 1 : 0;
+            function foldsOf(ops) { return ops.filter(function(op) { return op.fold; }).map(function(op) { return op.fold; }); }
+            function cutsOf(ops) { return ops.filter(function(op) { return op.cut; }).length; }
+
+            var folds = foldsOf(state.ops);          // the folds on show; one more than ops while undoing
+            var piles = [];                          // piles[n]: the layers after n folds
+            var bent = state.open && !gift ? 0 : folds.length;   // how many folds are closed, with fractions
+            var lift = state.open && !gift ? 1 : 0;  // 0 on the table, 1 on the string
             var waitFor = gift ? 0.9 : 0;
+            var texW = Math.min(1800, Math.round(Math.max(W, 700) * DPR));
+            var sheet3 = null, pile = papelCanvas(W * DPR, H * DPR), px = pile.getContext('2d');
+            var sheets = null;                       // the open sheet in each colour
+            var line = null, grab = null;            // the cut or the fold being made
+            var scraps = [], view = null, still = false, redraw = true;
             var light = { x: W * 0.5, y: H * 0.2, tx: W * 0.5, ty: H * 0.2 };
-            var air = 1, hung = fold;
+            var air = 1, hung = lift;
+            var size = Math.min(W * 0.72, H * 0.7 / PAPEL.h);
+            var hang = { x: (W - size) / 2, y: H * (W < 700 ? 0.13 : 0.15), s: size };
 
-            function layout() {
-                folds = PAPEL.folds[state.folds];
-                pw = 1 / folds[0];
-                ph = PAPEL.h / folds[1];
-                var room = H - 56 - 34;
-                var s = Math.min(W * 0.82 / pw, room / ph, 640 / pw);
-                box = { x: (W - pw * s) / 2, y: 56 + (room - ph * s) / 2, s: s };
-                var size = Math.min(W * 0.72, H * 0.7 / PAPEL.h);
-                hang = { x: (W - size) / 2, y: H * (W < 700 ? 0.13 : 0.15), s: size };
+            function restack() {
+                piles = [papelFlat()];
+                folds.forEach(function(f) { piles.push(papelFold(piles[piles.length - 1], f)); });
             }
 
-            function trim() {
-                panel = papelPanel(state, box.s * DPR);
-                panelTop = papelTint(panel, PAPEL.colors[state.color], 0);
-                panelUnder = papelTint(panel, PAPEL.colors[state.color], 0.45);
+            // The coloured sheet that lies on the table, cuts out
+            function paint() {
+                sheet3 = papelTint(papelBlank(texW), PAPEL.colors[state.color], 0);
+                var x = sheet3.getContext('2d');
+                x.setLineDash([texW / 160, texW / 100]);
+                x.lineWidth = Math.max(1, texW / 700);
+                x.strokeStyle = 'rgba(14, 11, 7, 0.4)';
+                x.beginPath();
+                x.moveTo(0, PAPEL.hem * texW);
+                x.lineTo(texW, PAPEL.hem * texW);
+                x.stroke();
+                papelReplay(state.ops, function(layers, cut) { papelCutInto(x, texW, layers, cut); });
                 sheets = null;
-                buttons();
+                redraw = true;
             }
 
             function press() {
                 if (sheets) return;
-                var mask = papelSheet(state, Math.min(1400, Math.max(box.s, hang.s) * DPR));
-                sheets = { mask: mask, dark: papelTint(mask, '#0E0B07', 0), tint: {} };
-                sheets.soft = papelShadow(mask);
+                var mask = papelSheet(state.ops, Math.min(1000, Math.round(hang.s * DPR)));
+                sheets = { mask: mask, tint: {}, soft: papelShadow(mask) };
             }
 
             function sheet(offset, shade) {
                 var c = (state.color + offset) % PAPEL.colors.length, key = c + ':' + (shade || 0);
-                if (!sheets.tint[key]) sheets.tint[key] = papelTint(sheets.mask, PAPEL.colors[c], shade || 0, folds);
+                if (!sheets.tint[key]) sheets.tint[key] = papelTint(sheets.mask, PAPEL.colors[c], shade || 0, sheets.mask.creases);
                 return sheets.tint[key];
             }
 
             function buttons() {
-                openBtn.textContent = state.open ? 'Fold it back' : 'Open it';
-                undoBtn.disabled = state.open || !(state.cuts.length || state.last);
+                openBtn.textContent = state.open ? 'Back to the table' : 'Open it';
+                undoBtn.disabled = state.open || !(state.ops.length || state.last);
+                foldBtn.disabled = cutBtn.disabled = state.open;
+                foldBtn.setAttribute('aria-pressed', state.tool === 'fold');
+                cutBtn.setAttribute('aria-pressed', state.tool === 'cut');
+                canvas.style.cursor = state.open ? 'default' : state.tool === 'fold' ? 'grab' : 'crosshair';
+            }
+
+            function advise() {
+                var f = foldsOf(state.ops).length, c = cutsOf(state.ops);
+                say('papel', state.open ? 'Move the light'
+                    : state.tool === 'fold' ? (f ? 'Fold it again, or pick Cut' : 'Grab an edge and fold it over')
+                    : c > 2 ? 'Open it when you\u2019re ready' : c ? 'Cut a few more, then open it'
+                    : f ? 'Cut a shape out of the folded paper' : 'Not folded yet: one cut makes one hole');
+            }
+
+            function tool(name) {
+                state.tool = name;
+                line = grab = null;
+                buttons();
+                advise();
             }
 
             function toggle(open) {
                 state.open = open;
-                target = open ? 1 : 0;
-                line = null;
+                line = grab = null;
+                still = false;
                 if (open) press();
                 buttons();
-                say('papel', open ? 'Move the light' : state.cuts.length ? 'Keep cutting' : 'Cut a shape out of the folded paper');
+                advise();
+            }
+
+            // --- where the paper is on screen ---
+            function fit(b) {
+                var room = H - 56 - 34;
+                var s = Math.min(W * 0.82 / b.w, room / b.h, 640 / b.w);
+                return { s: s, x: (W - b.w * s) / 2 - b.x * s, y: 56 + (room - b.h * s) / 2 - b.y * s };
+            }
+
+            // What to draw now: the pile, with one fold perhaps halfway
+            function parts() {
+                if (grab && grab.fold) {
+                    var b = papelBend(piles[folds.length], grab.fold, -1);
+                    return b.stay.concat(b.move);
+                }
+                var n = Math.floor(bent), q = bent - n;
+                if (!q) return piles[n];
+                q = q * q * (3 - 2 * q);
+                var half = papelBend(piles[n], folds[n], Math.cos(Math.PI * q));
+                half.move.forEach(function(l) { l.shade = 0.4 * Math.sin(Math.PI * q); });
+                return half.stay.concat(half.move);
+            }
+
+            function drawPile(list) {
+                px.setTransform(1, 0, 0, 1, 0, 0);
+                px.clearRect(0, 0, pile.width, pile.height);
+                var V = [view.s * DPR, 0, 0, view.s * DPR, view.x * DPR, view.y * DPR];
+                list.forEach(function(layer, i) {
+                    var m = matMul(V, layer.m), back = layer.m[0] * layer.m[3] - layer.m[1] * layer.m[2] < 0;
+                    px.setTransform(m[0], m[1], m[2], m[3], m[4], m[5]);
+                    papelTrace(px, layer.poly, 1);
+                    if (i) {
+                        // a little shadow on what lies below
+                        px.globalCompositeOperation = 'source-atop';
+                        px.strokeStyle = 'rgba(14, 11, 7, ' + Math.min(0.22, 0.6 / list.length).toFixed(3) + ')';
+                        px.lineWidth = 7 / view.s;
+                        px.stroke();
+                        px.lineWidth = 3 / view.s;
+                        px.stroke();
+                        px.globalCompositeOperation = 'source-over';
+                    }
+                    px.save();
+                    if (list.length > 1) px.clip();
+                    px.drawImage(sheet3, 0, 0, 1, PAPEL.h);
+                    px.restore();
+                    if (!back && !layer.shade) return;
+                    px.globalCompositeOperation = 'source-atop';
+                    papelTrace(px, layer.poly, 1);
+                    if (back) { px.fillStyle = 'rgba(255, 246, 227, 0.13)'; px.fill(); }
+                    if (layer.shade) { px.fillStyle = 'rgba(14, 11, 7, ' + layer.shade.toFixed(3) + ')'; px.fill(); }
+                    px.globalCompositeOperation = 'source-over';
+                });
+                px.setTransform(1, 0, 0, 1, 0, 0);
             }
 
             function pos(e) {
                 var rect = canvas.getBoundingClientRect();
                 return { x: (e.clientX - rect.left) * (W / rect.width), y: (e.clientY - rect.top) * (H / rect.height) };
             }
+            function onTable(p) { return [(p.x - view.x) / view.s, (p.y - view.y) / view.s]; }
+            function gap(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]) * view.s; }
 
-            function onPaper(p) {
-                return [
-                    Math.max(-0.04, Math.min(pw + 0.04, (p.x - box.x) / box.s)),
-                    Math.max(-0.04, Math.min(ph + 0.04, (p.y - box.y) / box.s))
-                ];
+            // The outline of the pile: its corners, in order
+            function outline() {
+                var pts = [];
+                piles[folds.length].forEach(function(l) { pts = pts.concat(papelLying(l).map(function(p) { return [Math.round(p[0] * 1e6) / 1e6, Math.round(p[1] * 1e6) / 1e6]; })); });
+                pts.sort(function(a, b) { return a[0] - b[0] || a[1] - b[1]; });
+                function chain(list) {
+                    var out = [];
+                    list.forEach(function(p) {
+                        while (out.length > 1) {
+                            var a = out[out.length - 2], b = out[out.length - 1];
+                            if ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) > 1e-7) break;
+                            out.pop();
+                        }
+                        out.push(p);
+                    });
+                    out.pop();
+                    return out;
+                }
+                return chain(pts).concat(chain(pts.reverse()));
+            }
+
+            // Take hold of a corner, an edge, or any point of the paper
+            function takeHold(p) {
+                var g = onTable(p), corners = outline(), best = null, near = 30;
+                corners.forEach(function(c) { var d = gap(c, g); if (d < near) { near = d; best = { at: c }; } });
+                if (!best) {
+                    near = 34;
+                    var inside = true;
+                    corners.forEach(function(a, i) {
+                        var b = corners[(i + 1) % corners.length], ex = b[0] - a[0], ey = b[1] - a[1], len = Math.hypot(ex, ey);
+                        if ((ex * (g[1] - a[1]) - ey * (g[0] - a[0])) < 0) inside = false;
+                        var u = Math.max(0, Math.min(1, ((g[0] - a[0]) * ex + (g[1] - a[1]) * ey) / len / len));
+                        var on = [a[0] + ex * u, a[1] + ey * u], d = gap(on, g);
+                        if (d < near) { near = d; best = { at: on, along: [ex / len, ey / len] }; }
+                    });
+                    if (!best && inside) best = { at: g };
+                }
+                if (best) best.corners = corners;
+                return best;
+            }
+
+            // Help the fold land straight: on corners, on the far edge, on the middle, at square angles
+            function guide(hold, d) {
+                var b = polyBox([hold.corners]), best = null, near = 15;
+                hold.snapped = false;
+                var spots = hold.corners.concat(hold.corners.map(function(a, i) {
+                    var c = hold.corners[(i + 1) % hold.corners.length];
+                    return [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2];
+                }), [[b.x + b.w / 2, b.y + b.h / 2]]);
+                if (!hold.along) {
+                    spots.forEach(function(c) {
+                        if (gap(c, hold.at) > 20 && gap(c, d) < near) { near = gap(c, d); best = c; }
+                    });
+                    if (best) { hold.snapped = true; return best; }
+                }
+                var vx = d[0] - hold.at[0], vy = d[1] - hold.at[1], len = Math.hypot(vx, vy), ang = Math.atan2(vy, vx);
+                var base = hold.along ? Math.atan2(hold.along[1], hold.along[0]) + Math.PI / 2 : 0;
+                var step = hold.along ? Math.PI : Math.PI / 4;
+                var square = base + Math.round((ang - base) / step) * step;
+                if (Math.abs(ang - square) > (hold.along ? 0.21 : 0.09)) return d;
+                var ux = Math.cos(square), uy = Math.sin(square);
+                len *= Math.cos(ang - square);
+                // how far to the other side of the paper, and to its middle
+                var far = Math.max.apply(null, hold.corners.map(function(c) { return (c[0] - hold.at[0]) * ux + (c[1] - hold.at[1]) * uy; }));
+                [far, far / 2].forEach(function(stop) {
+                    if (stop > 0 && Math.abs(len - stop) * view.s < 15) { len = stop; hold.snapped = true; }
+                });
+                return [hold.at[0] + ux * len, hold.at[1] + uy * len];
+            }
+
+            function finishFold() {
+                var f = grab.fold;
+                grab = null;
+                if (!f) return;
+                var next = papelFold(piles[folds.length], f);
+                if (next.length > PAPEL.maxLayers) { say('papel', 'Scissors can\u2019t get through that many layers'); return; }
+                state.ops.push({ fold: f });
+                state.last = null;
+                folds.push(f);
+                piles.push(next);
+                bent = folds.length;
+                sheets = null;
+                still = false;
+                presetBox.value = '';
+                buttons();
+                if (folds.length >= PAPEL.maxFolds) { tool('cut'); say('papel', 'That\u2019s as thick as it gets. Now cut'); }
+                else advise();
             }
 
             function finishCut() {
-                var pts = line, xs, ys;
+                var pts = line, box = polyBox([pts]), cut = pts, paper = polyBox(piles[folds.length].map(papelLying));
                 line = null;
-                xs = pts.map(function(p) { return p[0]; });
-                ys = pts.map(function(p) { return p[1]; });
-                var wide = Math.max.apply(null, xs) - Math.min.apply(null, xs);
-                var tall = Math.max.apply(null, ys) - Math.min.apply(null, ys);
-                var cut = pts;
-                if (Math.max(wide, tall) < 12 / box.s) {
+                if (Math.max(box.w, box.h) * view.s < 12) {
                     // a tap is a hole punch
                     cut = [];
                     for (var i = 0; i < 12; i++) {
-                        cut.push([pts[0][0] + 9 / box.s * Math.cos(i * Math.PI / 6), pts[0][1] + 9 / box.s * Math.sin(i * Math.PI / 6)]);
+                        cut.push([pts[0][0] + 9 / view.s * Math.cos(i * Math.PI / 6), pts[0][1] + 9 / view.s * Math.sin(i * Math.PI / 6)]);
                     }
                 } else {
-                    for (var slack = 1.2 / box.s; cut.length > 60 || slack < 1.3 / box.s; slack *= 1.5) cut = papelSimplify(cut, slack);
+                    for (var slack = 1.2 / view.s; cut.length > 60 || slack < 1.3 / view.s; slack *= 1.5) cut = papelSimplify(cut, slack);
                     if (cut.length < 3) cut = [cut[0], [(cut[0][0] + cut[1][0]) / 2, (cut[0][1] + cut[1][1]) / 2], cut[1]];
                 }
-                var touches = cut.some(function(p) { return p[0] > 0 && p[0] < pw && p[1] > 0 && p[1] < ph; });
-                if (!touches) return;
-                if (state.cuts.length >= 80) { say('papel', 'This sheet can\u2019t take more cuts. Open it'); return; }
+                cut = cut.map(function(p) {
+                    return [
+                        Math.max(paper.x - paper.w * 0.045, Math.min(paper.x + paper.w * 1.045, p[0])),
+                        Math.max(paper.y - paper.h * 0.045, Math.min(paper.y + paper.h * 1.045, p[1]))
+                    ];
+                });
+                var hit = cut.some(function(p) { return p[0] > paper.x && p[0] < paper.x + paper.w && p[1] > paper.y && p[1] < paper.y + paper.h; });
+                if (!hit) return;
+                if (cutsOf(state.ops) >= PAPEL.maxCuts) { say('papel', 'This sheet can\u2019t take more cuts. Open it'); return; }
                 dropScrap(cut);
-                state.cuts.push(cut);
+                state.ops.push({ cut: cut });
                 state.last = null;
-                trim();
-                say('papel', state.cuts.length < 3 ? 'Cut a few more, then open it' : 'Open it when you\u2019re ready');
+                papelCutInto(sheet3.getContext('2d'), texW, piles[folds.length], cut);
+                sheets = null;
+                still = false;
+                buttons();
+                advise();
             }
 
             function dropScrap(cut) {
-                var k = box.s * DPR;
-                var x0 = Math.min.apply(null, cut.map(function(p) { return p[0]; })), x1 = Math.max.apply(null, cut.map(function(p) { return p[0]; }));
-                var y0 = Math.min.apply(null, cut.map(function(p) { return p[1]; })), y1 = Math.max.apply(null, cut.map(function(p) { return p[1]; }));
-                var c = papelCanvas((x1 - x0) * k + 2, (y1 - y0) * k + 2), x = c.getContext('2d');
-                x.translate(-x0 * k, -y0 * k);
+                var k = view.s * DPR, b = polyBox([cut]);
+                var c = papelCanvas(b.w * k + 2, b.h * k + 2), x = c.getContext('2d');
+                x.save();
+                x.translate(-b.x * k, -b.y * k);
                 papelTrace(x, cut, k);
                 x.clip();
-                x.drawImage(panelTop, 0, 0);
+                x.drawImage(pile, -view.x * DPR, -view.y * DPR);
+                x.restore();
                 scraps.push({
-                    img: c, x: box.x + (x0 + x1) / 2 * box.s, y: box.y + (y0 + y1) / 2 * box.s,
+                    img: c, k: DPR, x: view.x + (b.x + b.w / 2) * view.s, y: view.y + (b.y + b.h / 2) * view.s,
                     vx: (Math.random() - 0.5) * 50, vy: -30, a: 0, va: (Math.random() - 0.5) * 3.4, age: 0
                 });
             }
+
+            function ready() { return !state.open && view && lift === 0 && waitFor <= 0 && bent === folds.length && folds.length === foldsOf(state.ops).length; }
 
             canvas.addEventListener('pointerdown', function(e) {
                 var p = pos(e);
                 try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
                 if (state.open) { light.tx = p.x; light.ty = p.y; return; }
-                if (fold === 0) line = [onPaper(p)];
+                if (!ready()) return;
+                if (state.tool === 'cut') { line = [onTable(p)]; return; }
+                grab = folds.length < PAPEL.maxFolds ? takeHold(p) : null;
+                if (grab) canvas.style.cursor = 'grabbing';
+                else if (folds.length >= PAPEL.maxFolds) say('papel', 'That\u2019s as thick as it gets. Pick Cut');
             });
             canvas.addEventListener('pointermove', function(e) {
                 var p = pos(e);
@@ -2825,12 +3154,25 @@
                     light.ty = p.y;
                     return;
                 }
+                if (grab) {
+                    var d = guide(grab, onTable(p));
+                    grab.fold = null;
+                    if (gap(d, grab.at) > 14) {
+                        var f = [grab.at.slice(), d], b = papelBend(piles[folds.length], f, -1);
+                        if (b.stay.length && b.move.length) grab.fold = f;
+                    }
+                    return;
+                }
                 if (!line) return;
-                var q = onPaper(p), last = line[line.length - 1];
-                if (Math.hypot(q[0] - last[0], q[1] - last[1]) * box.s > 1.5 && line.length < 1500) line.push(q);
+                var q = onTable(p);
+                if (gap(q, line[line.length - 1]) > 1.5 && line.length < 1500) line.push(q);
             });
-            canvas.addEventListener('pointerup', function() { if (line) finishCut(); });
-            canvas.addEventListener('pointercancel', function() { line = null; });
+            canvas.addEventListener('pointerup', function() {
+                if (line) finishCut();
+                if (grab) finishFold();
+                buttons();
+            });
+            canvas.addEventListener('pointercancel', function() { line = grab = null; });
 
             function glow(x, y, r, a) {
                 var g = ctx2.createRadialGradient(x, y, 0, x, y, r);
@@ -2841,37 +3183,13 @@
                 ctx2.fillRect(0, 0, W, H);
             }
 
-            function drawFolded(alpha) {
-                var w = pw * box.s, h = ph * box.s;
-                ctx2.globalAlpha = alpha;
-                for (var i = 3; i > 0; i--) ctx2.drawImage(panelUnder, box.x + i * 1.7, box.y + i * 1.7, w, h);
-                ctx2.drawImage(panelTop, box.x, box.y, w, h);
-                // where the string goes, and which edges are folds
-                ctx2.setLineDash([3, 5]);
-                ctx2.lineWidth = 1;
-                ctx2.strokeStyle = 'rgba(14, 11, 7, 0.45)';
-                ctx2.beginPath();
-                ctx2.moveTo(box.x, box.y + PAPEL.hem * box.s);
-                ctx2.lineTo(box.x + w, box.y + PAPEL.hem * box.s);
-                ctx2.stroke();
-                ctx2.setLineDash([]);
-                ctx2.fillStyle = 'rgba(245, 243, 238, 0.55)';
-                ctx2.font = 'italic 15px Newsreader, Georgia, serif';
-                ctx2.textAlign = 'center';
-                ctx2.save();
-                ctx2.translate(box.x + w + 15, box.y + h / 2);
-                ctx2.rotate(Math.PI / 2);
-                ctx2.fillText('fold', 0, 0);
-                ctx2.restore();
-                if (folds[1] > 1) ctx2.fillText('fold', box.x + w / 2, box.y + h + 23);
-                ctx2.globalAlpha = 1;
-            }
-
             function drawLine() {
                 if (!line) return;
+                function X(p) { return view.x + p[0] * view.s; }
+                function Y(p) { return view.y + p[1] * view.s; }
                 ctx2.lineJoin = 'round';
                 ctx2.beginPath();
-                line.forEach(function(p) { ctx2.lineTo(box.x + p[0] * box.s, box.y + p[1] * box.s); });
+                line.forEach(function(p) { ctx2.lineTo(X(p), Y(p)); });
                 ctx2.strokeStyle = '#0E0B07';
                 ctx2.lineWidth = 4;
                 ctx2.stroke();
@@ -2882,10 +3200,52 @@
                 var a = line[0], b = line[line.length - 1];
                 ctx2.setLineDash([2, 5]);
                 ctx2.beginPath();
-                ctx2.moveTo(box.x + b[0] * box.s, box.y + b[1] * box.s);
-                ctx2.lineTo(box.x + a[0] * box.s, box.y + a[1] * box.s);
+                ctx2.moveTo(X(b), Y(b));
+                ctx2.lineTo(X(a), Y(a));
                 ctx2.stroke();
                 ctx2.setLineDash([]);
+            }
+
+            // The crease under your finger: brighter when it falls in a good place
+            function drawCrease() {
+                if (!grab || !grab.fold) return;
+                var g = grab.fold[0], d = grab.fold[1], len = Math.hypot(g[0] - d[0], g[1] - d[1]);
+                var mx = view.x + (g[0] + d[0]) / 2 * view.s, my = view.y + (g[1] + d[1]) / 2 * view.s;
+                var ux = -(g[1] - d[1]) / len, uy = (g[0] - d[0]) / len, far = W + H;
+                ctx2.beginPath();
+                ctx2.moveTo(mx - ux * far, my - uy * far);
+                ctx2.lineTo(mx + ux * far, my + uy * far);
+                ctx2.strokeStyle = grab.snapped ? 'rgba(255, 240, 207, 0.85)' : 'rgba(255, 240, 207, 0.22)';
+                ctx2.lineWidth = grab.snapped ? 1.4 : 1;
+                ctx2.setLineDash(grab.snapped ? [] : [3, 6]);
+                ctx2.stroke();
+                ctx2.setLineDash([]);
+                ctx2.beginPath();
+                ctx2.arc(view.x + d[0] * view.s, view.y + d[1] * view.s, 5, 0, Math.PI * 2);
+                ctx2.fillStyle = '#FFF6E3';
+                ctx2.fill();
+            }
+
+            // Nobody has folded yet: show where to grab
+            function drawInvite() {
+                if (state.ops.length || state.tool !== 'fold' || grab || !ready()) return;
+                var x1 = view.x + view.s * 0.97, x0 = view.x + view.s * 0.3, y = view.y + view.s * 0.72, a = 0.55 + 0.35 * Math.sin(t * 3);
+                ctx2.strokeStyle = ctx2.fillStyle = 'rgba(255, 246, 227, ' + a.toFixed(3) + ')';
+                ctx2.lineWidth = 1.8;
+                ctx2.setLineDash([5, 6]);
+                ctx2.beginPath();
+                ctx2.moveTo(x1, y);
+                ctx2.quadraticCurveTo((x0 + x1) / 2, y - view.s * 0.26, x0, y);
+                ctx2.stroke();
+                ctx2.setLineDash([]);
+                ctx2.beginPath();
+                ctx2.moveTo(x0 + 13, y - 11);
+                ctx2.lineTo(x0, y);
+                ctx2.lineTo(x0 + 2, y - 17);
+                ctx2.stroke();
+                ctx2.beginPath();
+                ctx2.arc(x1, y, 6, 0, Math.PI * 2);
+                ctx2.fill();
             }
 
             function drawScraps(dt) {
@@ -2900,41 +3260,9 @@
                     ctx2.globalAlpha = Math.max(0, 1 - s.age / 1.3);
                     ctx2.translate(s.x, s.y);
                     ctx2.rotate(s.a);
-                    ctx2.drawImage(s.img, -s.img.width / DPR / 2, -s.img.height / DPR / 2, s.img.width / DPR, s.img.height / DPR);
+                    ctx2.drawImage(s.img, -s.img.width / s.k / 2, -s.img.height / s.k / 2, s.img.width / s.k, s.img.height / s.k);
                     ctx2.restore();
                 });
-            }
-
-            // One fold opens at a time: rows first, then the two halves
-            function drawOpening(p) {
-                var steps = [];
-                for (var r = folds[1]; r > 1; r /= 2) steps.push('y');
-                steps.push('x');
-                var at = p * steps.length, w = pw, h = ph, turn = 0, axis = null;
-                steps.forEach(function(step, i) {
-                    var q = Math.max(0, Math.min(1, at - i));
-                    if (q === 1) { if (step === 'x') w *= 2; else h *= 2; }
-                    else if (q > 0) { axis = step; turn = q; }
-                });
-                var e = p * p * (3 - 2 * p);
-                var s = box.s + (hang.s - box.s) * e;
-                turn = turn * turn * (3 - 2 * turn);
-                var c = -Math.cos(Math.PI * turn);
-                var tall = h * (axis === 'y' ? 1 + Math.max(0, c) : 1), wide = w * (axis === 'x' ? 1 + Math.max(0, c) : 1);
-                s = Math.min(s, (H - 70) / tall, (W - 16) / wide);
-                var left = Math.max(8, Math.min(W - 8 - wide * s, box.x + (hang.x - box.x) * e));
-                var top = Math.max(50, Math.min(H - 14 - tall * s, box.y + (hang.y - box.y) * e));
-                var tint = sheet(0), k = tint.width;
-                ctx2.drawImage(tint, 0, 0, w * k, h * k, left, top, w * s, h * s);
-                if (!axis) return;
-                ctx2.save();
-                if (axis === 'x') { ctx2.translate(left + w * s, top); ctx2.scale(c, 1); }
-                else { ctx2.translate(left, top + h * s); ctx2.scale(1, c); }
-                var sx = axis === 'x' ? w * k : 0, sy = axis === 'y' ? h * k : 0;
-                ctx2.drawImage(tint, sx, sy, w * k, h * k, 0, 0, w * s, h * s);
-                ctx2.globalAlpha = 0.5 * Math.sin(Math.PI * turn);
-                ctx2.drawImage(sheets.dark, sx, sy, w * k, h * k, 0, 0, w * s, h * s);
-                ctx2.restore();
             }
 
             function string(y, a) {
@@ -2960,6 +3288,11 @@
             }
 
             function drawHung(dt) {
+                if (hung === 0 && sheets.mask.fell) {
+                    // whatever was cut loose lets go now
+                    scraps.push({ img: papelTint(sheets.mask.fell, PAPEL.colors[state.color], 0), k: sheets.mask.width / hang.s,
+                        x: W / 2, y: hang.y + hang.s * PAPEL.h / 2, vx: 0, vy: 0, a: 0, va: 0.12, age: 0 });
+                }
                 hung = Math.min(1, hung + dt / 1.5);
                 light.x += (light.tx - light.x) * Math.min(1, dt * 7);
                 light.y += (light.ty - light.y) * Math.min(1, dt * 7);
@@ -2995,67 +3328,117 @@
                 ctx2.shadowBlur = 0;
             }
 
+            // Fold and unfold until the paper is where it should be
+            function settle(dt) {
+                if (waitFor > 0) { waitFor -= dt; return; }
+                var want = state.open ? 0 : foldsOf(state.ops).length;
+                var pace = dt / Math.min(0.55, 2.2 / Math.max(1, folds.length));
+                if (bent !== want) {
+                    bent = bent < want ? Math.min(want, bent + pace * 1.4) : Math.max(want, bent - pace);
+                    still = false;
+                } else if (!state.open && folds.length > want) {
+                    folds.length = want;
+                    restack();
+                }
+                var up = state.open ? 1 : 0;
+                if (lift !== up) {
+                    lift = up > lift ? Math.min(1, lift + dt / Math.max(0.6, 0.5 * folds.length)) : Math.max(0, lift - dt / 0.6);
+                    still = false;
+                }
+                if (lift < 1) hung = 0;
+            }
+
             function frame(now) {
                 if (!running) return;
                 var dt = Math.min(0.05, before ? (now - before) / 1000 : 0.016);
                 before = now;
                 t += dt;
-                if (waitFor > 0) waitFor -= dt;
-                else if (fold !== target) {
-                    var step = dt / (0.55 * (Math.log(folds[1]) / Math.LN2 + 1));
-                    fold = target > fold ? Math.min(1, fold + step) : Math.max(0, fold - step * 1.5);
-                    if (fold < 1) hung = 0;
-                }
+                settle(dt);
+                redraw = redraw || !still;
                 ctx2.fillStyle = '#0E0B07';
                 ctx2.fillRect(0, 0, W, H);
-                if (fold === 0) {
-                    glow(W / 2, box.y + ph * box.s * 0.3, Math.max(W, H) * 0.6, 0.2);
-                    drawFolded(1);
-                    drawLine();
-                } else if (fold < 1) {
-                    glow(W / 2, H * 0.3, Math.max(W, H) * 0.66, 0.24);
-                    drawOpening(fold);
-                } else {
+                if (state.open && lift === 1 && bent === 0 && still) {
                     drawHung(dt);
+                } else {
+                    var list = parts();
+                    if (!grab && !line) {
+                        // the table view follows the paper; opening carries it to the string
+                        var goal = fit(polyBox(list.map(papelLying))), e = lift * lift * (3 - 2 * lift);
+                        goal = { s: goal.s + (hang.s - goal.s) * e, x: goal.x + (hang.x - goal.x) * e, y: goal.y + (hang.y - goal.y) * e };
+                        var pull = view ? Math.min(1, dt * 13) : 1;
+                        if (!view) view = { s: 0, x: 0, y: 0 };
+                        ['s', 'x', 'y'].forEach(function(k) { view[k] += (goal[k] - view[k]) * pull; });
+                        var off = Math.max(Math.abs(goal.x - view.x), Math.abs(goal.y - view.y), Math.abs(goal.s - view.s));
+                        if (off < 0.4 && lift === (state.open ? 1 : 0) && bent === (state.open ? 0 : folds.length) && waitFor <= 0) { view = goal; still = true; }
+                    }
+                    glow(W / 2, H * 0.32, Math.max(W, H) * 0.64, 0.2 + 0.1 * lift);
+                    if (redraw || grab) { drawPile(list); redraw = !!grab; }
+                    ctx2.drawImage(pile, 0, 0, W, H);
+                    drawCrease();
+                    drawLine();
+                    drawInvite();
                 }
                 drawScraps(dt);
                 animationId = requestAnimationFrame(frame);
             }
 
-            foldsBox.onchange = function() {
-                state.folds = +foldsBox.value;
-                layout();
-                trim();
-                if (state.open) press();
+            presetBox.onchange = function() {
+                var preset = PAPEL.presets[presetBox.value];
+                if (!preset) return;
+                if (state.ops.length) state.last = state.ops;
+                state.ops = preset.map(function(f) { return { fold: f }; });
+                folds = foldsOf(state.ops);
+                bent = 0;
+                state.open = false;
+                restack();
+                paint();
+                tool('cut');
             };
             colorBox.onchange = function() {
                 state.color = +colorBox.value;
-                trim();
+                paint();
                 if (state.open) press();
             };
 
-            layout();
-            trim();
+            restack();
+            paint();
             if (state.open) press();
-            say('papel', gift ? 'Someone cut this for you'
-                : state.open ? 'Move the light'
-                : state.cuts.length ? 'Keep cutting' : 'Cut a shape out of the folded paper');
+            buttons();
+            if (gift) say('papel', 'Someone cut this for you'); else advise();
             animationId = requestAnimationFrame(frame);
 
             papelSystem = {
                 toggle: function() { toggle(!state.open); },
+                tool: tool,
                 undo: function() {
-                    if (state.cuts.length) state.cuts.pop();
-                    else if (state.last) { state.cuts = state.last; state.last = null; }
-                    trim();
+                    line = grab = null;
+                    if (state.ops.length) {
+                        if (state.ops.pop().cut) paint();
+                        sheets = null;
+                    } else if (state.last) {
+                        state.ops = state.last;
+                        state.last = null;
+                        folds = foldsOf(state.ops);
+                        bent = 0;
+                        restack();
+                        paint();
+                    }
+                    still = false;
+                    presetBox.value = '';
+                    buttons();
+                    advise();
                 },
                 fresh: function() {
-                    if (state.cuts.length) state.last = state.cuts;
-                    state.cuts = [];
-                    fold = 0;
+                    if (state.ops.length) state.last = state.ops;
+                    state.ops = [];
+                    folds = [];
+                    bent = 0;
                     scraps = [];
+                    presetBox.value = '';
+                    restack();
+                    paint();
+                    state.tool = 'fold';
                     toggle(false);
-                    trim();
                 },
                 save: function() {
                     press();
@@ -3077,14 +3460,15 @@
                     x.strokeStyle = 'rgba(232, 228, 221, 0.6)';
                     x.lineWidth = 3;
                     x.stroke();
-                    papelFlag(x, sheet(0), 600, 218, w, 0.6, 0, 0.5, 2);
+                    var big = papelSheet(state.ops, w);
+                    papelFlag(x, papelTint(big, PAPEL.colors[state.color], 0, big.creases), 600, 218, w, 0.6, 0, 0.5, 2);
                     savePicture(c, 'papel-picado.png');
                 },
                 stop: function() { running = false; cancelAnimationFrame(animationId); }
             };
         }
         function stopPapel() { if (papelSystem) { papelSystem.stop(); papelSystem = null; } }
-        pieceLink.papel = function() { return papelState.cuts.length ? papelWrite(papelState) : ''; };
+        pieceLink.papel = function() { return papelState.ops.some(function(op) { return op.cut; }) ? papelWrite(papelState) : ''; };
 
         // ===========================================================
         // EL ORGANILLO — punch the paper, turn the crank
@@ -4204,8 +4588,9 @@
                 if (!ppCtx) return;
                 var W = ppCanvas.width, H = ppCanvas.height, size = H * 0.64, gap = size * 1.09, top = H * 0.085;
                 if (!ppSheets) {
-                    var mask = papelSheet({ folds: 1, cuts: papelSample() }, size * ppCanvas._scale);
-                    ppSheets = PAPEL.colors.map(function(color) { return papelTint(mask, color, 0, PAPEL.folds[1]); });
+                    var design = PAPEL.presets[4].map(function(f) { return { fold: f }; }).concat(papelSample().map(function(c) { return { cut: c }; }));
+                    var mask = papelSheet(design, size * ppCanvas._scale);
+                    ppSheets = PAPEL.colors.map(function(color) { return papelTint(mask, color, 0, mask.creases); });
                     ppSoft = papelShadow(mask);
                 }
                 ppTime += 0.018 * frameSkip;
